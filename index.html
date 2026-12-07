@@ -213,6 +213,10 @@ details[open] p{animation:dop .35s ease}
 .av{display:flex}
 .av span{width:34px;height:34px;border-radius:50%;border:2px solid #111;display:grid;place-items:center;margin-left:-10px;font:800 13px "Inter Tight";color:#111}
 .av span:first-child{margin-left:0}
+.av .avl{background:#111;border:2px solid #111;padding:0;overflow:hidden;border-radius:10px;transition:translate .25s cubic-bezier(.2,.8,.2,1)}
+.av .avl svg{display:block;width:100%;height:100%}
+.chip:hover .avl{translate:0 -3px}
+.chip:hover .avl:nth-child(2){transition-delay:.04s}.chip:hover .avl:nth-child(3){transition-delay:.08s}.chip:hover .avl:nth-child(4){transition-delay:.12s}
 .field{position:absolute;inset:0;max-width:1440px;margin:0 auto;z-index:2;pointer-events:none;perspective:1400px;perspective-origin:50% 45%}
 .scene,.sway{position:absolute;inset:0;transform-style:preserve-3d}
 .sway{animation:sway 16s ease-in-out infinite}
@@ -325,7 +329,7 @@ details[open] p{animation:dop .35s ease}
     <h1>Dê um upgrade no <span class="pr">Pr</span>emiere</h1>
     <p class="sub">Plugins da Pixel Labs que cortam silêncios, geram legendas, baixam mídia e animam com um clique. Direto no seu painel.</p>
     <div class="hbtn">
-      <span class="chip"><span class="av"><span style="background:#ffe500">D</span><span style="background:#5ccf7b">C</span><span style="background:#4f8df7">B</span></span>4 plugins</span>
+      <span class="chip"><span class="av"><span class="avl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"><rect width="30" height="30" rx="7" fill="#FEE70C"/><path d="M7 13v4M10.5 10v10M19.5 8.5v13M23 12.5v5" fill="none" stroke="#1F2121" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 6.5v17" fill="none" stroke="#1F2121" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0.1 3.2"/><path d="M12.9 5.2h4.2L15 8z" fill="#1F2121" stroke="#1F2121" stroke-width="0.8" stroke-linejoin="round"/></svg></span><span class="avl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"><rect width="30" height="30" rx="7" fill="#FEE70C"/><path d="M15 6.5v11.5M10 13.4l5 5 5-5" fill="none" stroke="#1F2121" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 18.5v2.8a2.2 2.2 0 0 0 2.2 2.2h10.6a2.2 2.2 0 0 0 2.2-2.2v-2.8" fill="none" stroke="#1F2121" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="avl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"><rect width="30" height="30" rx="7" fill="#FEE70C"/><path d="M8 10l5 5-5 5" fill="none" stroke="#1F2121" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.9"/><path d="M15.5 21h7" fill="none" stroke="#1F2121" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.9"/></svg></span><span class="avl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"><rect width="30" height="30" rx="7" fill="#FEE70C"/><path d="M5 21.5h8.3M25 8.5h-8.3" fill="none" stroke="#1F2121" stroke-width="0.9" stroke-linecap="round"/><path d="M5 21.5C12.4 21.5 17.6 8.5 25 8.5" fill="none" stroke="#1F2121" stroke-width="1.7" stroke-linecap="round"/><circle cx="13.4" cy="21.5" r="1.05" fill="#1F2121"/><circle cx="16.6" cy="8.5" r="1.05" fill="#1F2121"/><circle cx="5" cy="21.5" r="1.55" fill="#1F2121"/><circle cx="25" cy="8.5" r="1.55" fill="#1F2121"/></svg></span></span>4 plugins</span>
       <a class="btn" href="#plugins">Conhecer os plugins ↗</a>
       <span class="chip np">Para Windows · Premiere 2021+</span>
     </div>
