@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Labs</title>
+<meta name="claude:search" content="Site da Pixel Labs, loja de plugins para Adobe Premiere Pro. Página escura com menu flutuante em pílula com botão de menu que abre um painel com plugins, links e redes, título central cercado por telas dos plugins que saem de dentro do título ao abrir, seguem o mouse e se movem ao rolar, telas que brilham e animam ao passar o mouse e levam ao plugin com uma transição, títulos que surgem palavra por palavra, grade de cartões com interfaces simuladas, comparação de preços em barras, passos de instalação, perguntas frequentes e um bloco final amarelo. Tem uma demonstração em abas de cada plugin, passo a passo, e uma seção de vantagens. Cada plugin abre uma ficha com telas reais, passos, recursos e requisitos. Tem seletor de idioma em português, inglês e espanhol. Estilo landing page de software, parecido com sites de plugins de edição de vídeo.">
+<meta name="description" content="Plugins para o Adobe Premiere Pro que tiram o trabalho repetitivo da edição: Pixel Decupa, Pixel Downloader, Pixel Console e Bezier Labs. Teste grátis por 7 dias.">
+<meta property="og:title" content="Pixel Labs · Plugins para Premiere Pro">
+<meta property="og:description" content="Corte de silêncio, legendas, download de mídia, busca de efeitos e curvas de animação dentro do Premiere. 7 dias grátis, sem cartão.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23ffe500'/%3E%3Cpath d='M9 8h22a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H17v4a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z' fill='%23111'/%3E%3Crect x='17.5' y='14' width='9' height='9' rx='2' fill='%23ffe500'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Silkscreen:wght@700&display=swap">
+<style>
+/* VOICE loja de plugins, segura e técnica, no ritmo de uma landing de software
+   IDEA o próprio Premiere aberto: telas dos plugins flutuando em volta do título
+   PICTURE colagem de janelas dos plugins inclinadas ao redor do título central
+   COLOUR quase preto #0a0a0a, cartões #141414, amarelo Pixel #ffe500 como único destaque
+   TYPE Inter Tight 800 nos títulos, Inter no texto, JetBrains Mono nos rótulos
+   LAYOUT título centralizado no hero; grade de cartões abaixo; no celular tudo em uma coluna */
+:root{color-scheme:dark;--bg:#0a0a0a;--card:#141414;--card2:#1b1b1b;--line:#262626;--ink:#f5f5f4;--mute:#9a9a96;--y:#ffe500;--red:#e2453c;--grn:#5ccf7b;--blu:#4f8df7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(700px 500px at 85% 20%,#6b4cff0d,transparent 70%),radial-gradient(600px 500px at 10% 80%,#ffe5000a,transparent 70%),linear-gradient(#ffffff05 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,#ffffff05 1px,transparent 1px) 0 0/56px 56px;mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+body{position:relative;z-index:0}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.03em;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,5vw,56px)}
+h2 i,h1 i{font-style:normal;color:var(--y)}
+.sub{color:var(--mute);font-size:17px;max-width:56ch;margin:16px 0 0}
+.tag{font:500 12px "JetBrains Mono",monospace;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;gap:8px}
+.tag::before{content:"✦";color:var(--y)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--y);color:#111;font:600 15px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.dk{background:#1f1f1f;color:var(--ink);box-shadow:inset 0 0 0 1px #333}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+.tag,.pl{display:none!important}
+.plg{display:inline-block;flex:none;width:40px;height:40px;filter:drop-shadow(0 6px 14px rgba(255,229,0,.18))}
+.plg svg{display:block;width:100%;height:100%}
+.plg.big{width:52px;height:52px}
+.plg.sm{width:22px;height:22px;filter:none}
+.plg.xs{width:16px;height:16px;filter:none}
+.ph3{display:flex;align-items:center;gap:12px}
+.prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:70;background:linear-gradient(90deg,#ffe500,#ffb800);transform-origin:0 50%;transform:scaleX(0);box-shadow:0 0 12px #ffe50088}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);translate:-120% 0;transition:translate .7s ease}
+.btn:hover::after{translate:120% 0}
+.btn.off::after,.btn.dk::after{display:none}
+.bx,.st,.bd,.why,.cmp,details{position:relative}
+.bx::after,.st::after,.bd::after,.why::after,.cmp::after,details::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,229,0,.09),transparent 45%);opacity:0;transition:opacity .4s ease}
+.bx:hover::after,.st:hover::after,.bd:hover::after,.why:hover::after,.cmp:hover::after,details:hover::after{opacity:1}
+.bx,.st,.bd,.why,.cmp{transition:translate .45s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.bx:hover,.st:hover,.why:hover{translate:0 -4px;border-color:#3a3a36}
+.sec-k{display:flex;align-items:center;gap:10px;margin-bottom:14px;color:#8a8a86;font:500 13px "JetBrains Mono",monospace}
+.sec-k::before{content:"";width:28px;height:1px;background:linear-gradient(90deg,#ffe500,transparent)}
+.band{position:relative}
+.band+.band::before{content:"";position:absolute;top:0;left:50%;translate:-50% 0;width:min(1240px,92%);height:1px;background:linear-gradient(90deg,transparent,#2a2a2a 20%,#2a2a2a 80%,transparent)}
+details[open] p{animation:dop .35s ease}
+@keyframes dop{from{opacity:0;translate:0 -4px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;top:12px;left:0;right:0;z-index:20;padding-inline:max(2vw,12px)}
+.pill{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:22px;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(20,20,20,.82);backdrop-filter:blur(14px);border:1px solid #2a2a2a}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none}
+.logo b{font:700 15px Silkscreen,monospace;letter-spacing:.05em}
+.links{display:flex;gap:22px;margin-right:auto;font-size:14px}
+.links a{text-decoration:none;color:#c9c9c5}
+.links a:hover{color:#fff}
+.in{font-size:14px;color:#c9c9c5;text-decoration:none}
+.nav .btn{min-height:40px;padding:0 16px;font-size:14px}
+@media(max-width:780px){.links,.in{display:none}}
+.ib{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:transparent;border:1px solid #2e2e2e;color:#e9e9e5;font:600 12px Inter;cursor:pointer;text-decoration:none;flex:none}
+.ib:hover{background:#1f1f1f}
+.lang{position:relative}
+.lm{position:absolute;top:calc(100% + 10px);right:-6px;z-index:50;min-width:200px;background:#151515;border:1px solid #2a2a2a;border-radius:14px;padding:6px;box-shadow:0 24px 60px rgba(0,0,0,.6);opacity:0;translate:0 -6px;scale:.97;transform-origin:top right;pointer-events:none;transition:opacity .18s,translate .25s cubic-bezier(.2,.8,.2,1),scale .25s cubic-bezier(.2,.8,.2,1)}
+.lang.open .lm{opacity:1;translate:0;scale:1;pointer-events:auto}
+.lm button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:9px;background:none;color:#cfcfca;font:500 16px Inter,sans-serif;cursor:pointer;text-align:left}
+.lm button:hover{background:#1f1f1f;color:#fff}
+.lm b{width:22px;font:700 12px Inter,sans-serif;color:#8a8a86}
+.lm [aria-checked=true]{color:#fff;font-weight:700}
+.lm [aria-checked=true]::after{content:"✓";margin-left:auto;color:var(--grn);font-weight:700}
+.lang .lb[aria-expanded=true]{background:#1f1f1f}
+
+@media(max-width:780px){.nav .btn{display:none}.pill{gap:8px}.logo{margin-right:auto}}
+.mmb{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .3s}
+.mm{position:fixed;z-index:41;top:12px;left:auto;right:max(max(2vw,12px),calc((100vw - 1240px)/2));width:min(720px,calc(100vw - 2*max(2vw,12px)));margin:0;max-height:calc(100svh - 24px);overflow:auto;background:#101010;border:1px solid #2a2a2a;border-radius:29px;padding:8px 8px 16px 16px;box-shadow:0 30px 80px rgba(0,0,0,.6);opacity:0;clip-path:inset(0 0 calc(100% - 58px) 0 round 29px);pointer-events:none;transition:clip-path .55s cubic-bezier(.65,0,.2,1),opacity .15s .4s;scrollbar-width:none}
+.open .mmb{opacity:1;pointer-events:auto}
+.open .mm{opacity:1;clip-path:inset(0 0 0 0 round 29px);pointer-events:auto;transition:clip-path .6s cubic-bezier(.65,0,.2,1),opacity 0s}
+.open~.nav,.nav:has(~#mmw.open){opacity:0}
+.nav{transition:opacity .2s}
+.mmh{display:flex;align-items:center;gap:8px;min-height:40px;margin-bottom:14px}
+.mmh .logo{margin-right:auto}
+.mmi{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:50px;padding:0 12px;border:0;background:none;color:#f0f0ec;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer;border-radius:12px;text-align:left}
+.mmi:hover{background:#181818}
+.mmi .ar{color:#8a8a86;transition:rotate .3s,color .2s,translate .2s}
+.mmi:hover .ar{color:#fff;translate:2px -2px}
+.mmi[aria-expanded=true] .ar{rotate:180deg;translate:0}
+.sub2{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.2,.8,.2,1)}
+.sub2.on{grid-template-rows:1fr}
+.sub2>div{overflow:hidden}
+.sub2 a{display:flex;align-items:center;gap:12px;padding:10px 12px;text-decoration:none;border-radius:12px;font-size:15px;color:#e9e9e5}
+.sub2 a:hover{background:#181818}
+.sub2 small{display:block;color:var(--mute);font-size:13px}
+.dot{width:10px;height:10px;border-radius:3px;flex:none}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px;margin:12px 0 18px}
+.res a{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;text-decoration:none;font:600 14.5px Inter,sans-serif;color:#f0f0ec}
+.res a:hover{background:#181818}
+.res i{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;flex:none}
+.soc{display:flex;justify-content:space-around;padding:6px 0 16px}
+.soc a{position:relative;display:grid;place-items:center;width:100%;max-width:110px;height:44px;border-radius:12px;cursor:pointer;text-decoration:none;transition:background .2s}
+.soc a:hover{background:#1b1b1b}
+.soc a[data-off]{cursor:default}
+.soc .sic{display:grid;transition:translate .25s cubic-bezier(.2,.8,.2,1)}
+.soc a:hover .sic{translate:0 -2px}
+.soc .tip{position:absolute;left:50%;top:calc(100% + 4px);translate:-50% -4px;background:#f5f5f4;color:#111;font:500 12px Inter;padding:3px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,translate .2s;z-index:3}
+.soc a:hover .tip{opacity:1;translate:-50% 0}
+.fsoc{order:2;padding:0;gap:4px;justify-content:flex-end}
+.fsoc a{width:44px}
+.fsoc .tip{top:auto;bottom:calc(100% + 4px)}
+.mmc{display:grid;gap:10px}
+.mmc a{display:flex;justify-content:center;align-items:center;gap:8px;min-height:48px;border-radius:999px;text-decoration:none;font:600 15px Inter,sans-serif}
+.mmc a:first-child{background:#fff;color:#111}
+.mmc a:last-child{border:1px solid #2a2a2a;color:#e9e9e5}
+.mm .st2{opacity:0;translate:0 6px;transition:opacity .3s,translate .3s}
+.open .mm .st2{opacity:1;translate:0;transition-delay:calc(var(--d)*40ms + 180ms)}
+.mm>*:not(.mmh){margin-right:8px}
+@media(max-width:480px){.res{grid-template-columns:1fr}}
+
+</style>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<nav class="nav" aria-label="Principal">
+  <div class="pill">
+    <a class="logo" href="#topo" aria-label="Pixel Labs, início"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#ffe500"/><path d="M9 8h22a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H17v4a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" fill="#111"/><rect x="17.5" y="14" width="9" height="9" rx="2" fill="#ffe500"/></svg><b>PIXEL LABS</b></a>
+    <div class="links"><a href="#plugins">Plugins</a><a href="#precos">Preços</a><a href="#instalar">Instalar</a><a href="#duvidas">Dúvidas</a></div>
+    <div class="lang"><button class="ib lb" aria-haspopup="true" aria-expanded="false" aria-label="Idioma">BR</button><div class="lm" role="menu"><button role="menuitemradio" data-lang="pt" aria-checked="true"><b>BR</b>Português</button><button role="menuitemradio" data-lang="en" aria-checked="false"><b>EN</b>English</button><button role="menuitemradio" data-lang="es" aria-checked="false"><b>ES</b>Español</button></div></div>
+    <a class="btn" href="#precos">Ver planos ↗</a>
+    <button class="ib burger" id="mmo" aria-label="Abrir menu" aria-expanded="false" aria-controls="mm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</nav>
+<div id="mmw">
+<div class="mmb" id="mmb"></div>
+<div class="mm" id="mm" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="mmh"><a class="logo" href="#topo" aria-label="Pixel Labs, início"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#ffe500"/><path d="M9 8h22a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H17v4a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" fill="#111"/><rect x="17.5" y="14" width="9" height="9" rx="2" fill="#ffe500"/></svg><b>PIXEL LABS</b></a><div class="lang"><button class="ib lb" aria-haspopup="true" aria-expanded="false" aria-label="Idioma">BR</button><div class="lm" role="menu"><button role="menuitemradio" data-lang="pt" aria-checked="true"><b>BR</b>Português</button><button role="menuitemradio" data-lang="en" aria-checked="false"><b>EN</b>English</button><button role="menuitemradio" data-lang="es" aria-checked="false"><b>ES</b>Español</button></div></div><button class="ib" id="mmx" aria-label="Fechar menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <button class="mmi st2" style="--d:0" id="mmp" aria-expanded="false" aria-controls="mmpl">Plugins <svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="sub2" id="mmpl"><div>
+    <a href="#p-decupa" data-open="decupa"><span class="plg sm" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"><rect width="30" height="30" rx="7" fill="#FEE70C"/><path d="M7 13v4M10.5 10v10M19.5 8.5v13M23 12.5v5" fill="none" stroke="#1F2121" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 6.5v17" fill="none" stroke="#1F2121" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0.1 3.2"/><path d="M12.9 5.2h4.2L15 8z" fill="#1F2121" stroke="#1F2121" stroke-width="0.8" stroke-linejoin="round"/></svg></span><div>Pixel Decupa<small>Corte de silêncio e legendas</small></div></a>
+    <a href="#p-down" data-open="down"><span class="plg sm" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"><rect width="30" height="30" rx="7" fill="#FEE70C"/><path d="M15 6.5v11.5M10 13.4l5 5 5-5" fill="none" stroke="#1F2121" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 18.5v2.8a2.2 2.2 0 0 0 2.2 2.2h10.6a2.2 2.2 0 0 0 2.2-2.2v-2.8" fill="none" stroke="#1F2121" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div>Pixel Downloader<small>Vídeo e áudio direto na timeline</small></div></a>
+    <a href="#p-console" data-open="console"><span class="plg sm" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"><rect width="30" height="30" rx="7" fill="#FEE70C"/><path d="M8 10l5 5-5 5" fill="none" stroke="#1F2121" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.9"/><path d="M15.5 21h7" fill="none" stroke="#1F2121" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.9"/></svg></span><div>Pixel Console<small>Busca rápida de efeitos</small></div></a>
+    <a href="#p-bezier" data-open="bezier"><span class="plg sm" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"><rect width="30" height="30" rx="7" fill="#FEE70C"/><path d="M5 21.5h8.3M25 8.5h-8.3" fill="none" stroke="#1F2121" stroke-width="0.9" stroke-linecap="round"/><path d="M5 21.5C12.4 21.5 17.6 8.5 25 8.5" fill="none" stroke="#1F2121" stroke-width="1.7" stroke-linecap="round"/><circle cx="13.4" cy="21.5" r="1.05" fill="#1F2121"/><circle cx="16.6" cy="8.5" r="1.05" fill="#1F2121"/><circle cx="5" cy="21.5" r="1.55" fill="#1F2121"/><circle cx="25" cy="8.5" r="1.55" fill="#1F2121"/></svg></span><div>Bezier Labs<small>Curvas de animação</small></div></a>
+  </div></div>
+  <a class="mmi st2" style="--d:1" href="#demo">Em ação <svg class="ar" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  <a class="mmi st2" style="--d:1" href="#precos">Preços <svg class="ar" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  <a class="mmi st2" style="--d:2" href="#instalar">Instalar <svg class="ar" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  <a class="mmi st2" style="--d:3" href="#duvidas">Dúvidas <svg class="ar" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  <div class="res">
+    <a class="st2" style="--d:5" href="#instalar"><i style="background:#2b2610;color:#ffe500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></i>Como instalar</a>
+    <a class="st2" style="--d:6" href="#instalar"><i style="background:#14291b;color:#5ccf7b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>Teste grátis</a>
+    <a class="st2" style="--d:7" href="#precos"><i style="background:#1d2635;color:#7fa9ff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8l9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg></i>Pacote Pixel</a>
+    <a class="st2" style="--d:8" href="#duvidas"><i style="background:#2e1f12;color:#f2a14a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></i>Dúvidas</a>
+  </div>
+  <div class="soc st2" style="--d:9"><a data-soc="youtube" aria-label="YouTube"><span class="sic"><svg width="20" height="20" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ff3b30"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg></span></a><a data-soc="instagram" aria-label="Instagram"><span class="sic"><svg width="20" height="20" viewBox="0 0 24 24"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".45" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5" fill="url(#igg)"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17" cy="7" r="1.2" fill="#fff"/></svg></span></a><a data-soc="tiktok" aria-label="TikTok"><span class="sic"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M14.5 3h2.8a4.2 4.2 0 0 0 3.7 3.7v2.9a7 7 0 0 1-3.7-1.2v6.3a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3a2.7 2.7 0 1 0 1.9 2.6z" fill="#25f4ee" transform="translate(-.6 -.4)"/><path d="M14.5 3h2.8a4.2 4.2 0 0 0 3.7 3.7v2.9a7 7 0 0 1-3.7-1.2v6.3a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3a2.7 2.7 0 1 0 1.9 2.6z" fill="#fe2c55" transform="translate(.6 .4)"/><path d="M14.5 3h2.8a4.2 4.2 0 0 0 3.7 3.7v2.9a7 7 0 0 1-3.7-1.2v6.3a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3a2.7 2.7 0 1 0 1.9 2.6z" fill="#fff"/></svg></span></a><a data-soc="discord" aria-label="Discord"><span class="sic"><svg width="20" height="20" viewBox="0 0 24 24" fill="#7b83f6"><path d="M19 6.5A15 15 0 0 0 15.3 5l-.5 1a13 13 0 0 0-5.6 0l-.5-1A15 15 0 0 0 5 6.5 16 16 0 0 0 2.3 17a15 15 0 0 0 4.6 2.3l1-1.6a9 9 0 0 1-1.5-.7l.4-.3a11 11 0 0 0 10.4 0l.4.3-1.5.7 1 1.6A15 15 0 0 0 21.7 17 16 16 0 0 0 19 6.5zM9 14.6c-.9 0-1.6-.8-1.6-1.8S8.1 11 9 11s1.6.8 1.6 1.8-.7 1.8-1.6 1.8zm6 0c-.9 0-1.6-.8-1.6-1.8S14.1 11 15 11s1.6.8 1.6 1.8-.7 1.8-1.6 1.8z"/></svg></span></a><a data-soc="whatsapp" aria-label="WhatsApp"><span class="sic"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z" fill="#25d366"/><path d="M9.2 7.4c-.2-.5-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7c0 1.6 1.2 3.1 1.3 3.3s2.3 3.6 5.6 4.9c2.8 1.1 3.3.9 4 .8s2-.8 2.2-1.6.3-1.5.2-1.6-.3-.2-.6-.4-1.9-.9-2.2-1-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8 8 0 0 1-2.3-1.4 8.8 8.8 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.5-.6a2 2 0 0 0 .3-.5.5.5 0 0 0 0-.5c-.1-.2-.7-1.8-1-2.4z" fill="#fff"/></svg></span></a><a data-soc="email" aria-label="E-mail"><span class="sic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a998ff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span></a></div>
+  <div class="mmc st2" style="--d:10"><a href="#precos">Ver planos <svg class="ar" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a href="#instalar"><svg width="16" height="16" viewBox="0 0 24 24" fill="#7fa9ff"><path d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/></svg>Windows · Premiere Pro 2021+</a></div>
+</div>
+</div>
+
+<style>
+.hero{position:relative;min-height:min(1080px,max(820px,100svh));display:grid;place-items:center;overflow:hidden;padding:120px max(4vw,16px) 120px;background:#0a0a0a}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 60% at 50% 45%,#000 20%,transparent 78%);opacity:.8}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:180px;background:linear-gradient(transparent,#0a0a0a);pointer-events:none}
+.lights{position:absolute;inset:-8%;pointer-events:none;will-change:transform}
+.lights i{position:absolute;border-radius:50%;filter:blur(90px)}
+.l1{left:50%;top:50%;width:620px;height:360px;translate:-50% -50%;background:#6b4cff;opacity:.16}
+.l2{left:10%;top:12%;width:420px;height:420px;background:#ffe500;opacity:.07}
+.l3{right:8%;bottom:14%;width:460px;height:380px;background:#4f8df7;opacity:.07}
+.l4{left:56%;top:58%;width:280px;height:160px;background:#ffe500;opacity:.06}
+.beam{position:absolute;left:50%;top:0;width:1400px;height:900px;translate:-50% 0;pointer-events:none;background:conic-gradient(from 180deg at 50% 0%,transparent 158deg,#ffffff0a 170deg,#ffffff14 180deg,#ffffff0a 190deg,transparent 202deg);mask-image:linear-gradient(#000 0,transparent 85%)}
+.floor{position:absolute;left:-20%;right:-20%;bottom:-6%;height:46%;pointer-events:none;background-image:linear-gradient(#ffffff0c 1px,transparent 1px),linear-gradient(90deg,#ffffff0c 1px,transparent 1px);background-size:64px 64px;transform:perspective(520px) rotateX(68deg);transform-origin:50% 100%;mask-image:linear-gradient(transparent,#000 40%,#000 70%,transparent)}
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 70% at 50% 45%,transparent 50%,#0a0a0acc 100%)}
+.hc{position:relative;z-index:3;text-align:center;display:grid;justify-items:center;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.pre .hc{opacity:0;transform:scale(.96)}
+.pre .fl{opacity:0}
+.hero h1{font-size:clamp(44px,7vw,92px);max-width:12ch;text-shadow:0 10px 40px #000}
+.pr{display:inline-block;background:#2a1a5e;color:#a998ff;border-radius:.12em;padding:0 .06em;margin-right:.02em}
+.hero .sub{text-align:center;margin-inline:auto}
+.hbtn{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+.hero .btn{background:#fff;color:#111}
+.chip{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 18px 0 8px;border-radius:999px;background:#111;border:1px solid #2a2a2a;font-size:15px;font-weight:600;color:#e9e9e5}
+.chip.np{padding-left:18px}
+.av{display:flex}
+.av span{width:34px;height:34px;border-radius:50%;border:2px solid #111;display:grid;place-items:center;margin-left:-10px;font:800 13px "Inter Tight";color:#111}
+.av span:first-child{margin-left:0}
+.field{position:absolute;inset:0;max-width:1440px;margin:0 auto;z-index:2;pointer-events:none;perspective:1400px;perspective-origin:50% 45%}
+.scene,.sway{position:absolute;inset:0;transform-style:preserve-3d}
+.sway{animation:sway 16s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotateX(1.2deg) rotateY(-2.4deg)}50%{transform:rotateX(-1.2deg) rotateY(2.4deg)}}
+.frag{position:absolute;transform-style:preserve-3d;transform:translateZ(var(--z,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.flt{transform-style:preserve-3d;animation:flt var(--dur,12s) ease-in-out var(--delay,0s) infinite}
+@keyframes flt{0%,100%{transform:translate(0,0) rotate(0)}33%{transform:translate3d(0,-10px,12px) rotate(.6deg)}66%{transform:translate3d(0,6px,-8px) rotate(-.5deg)}}
+.flt>.fl:not(.tile){width:100%}
+.fl{position:relative;background:#161616;border:1px solid #2c2c2c;border-radius:16px;padding:10px;box-shadow:0 30px 70px rgba(0,0,0,.7),inset 0 1px 0 #ffffff10;}
+.tile{width:62px;height:62px;padding:0;display:grid;place-items:center;border-radius:16px;background:linear-gradient(#222,#151515)}
+.c1{left:3%;top:15%;width:min(300px,24vw);rotate:-4deg}
+.c2{left:35%;top:7%;rotate:-8deg}
+.c3{left:61%;top:11%;width:200px;rotate:4deg}
+.c4{right:-1%;top:27%;width:min(240px,20vw);rotate:5deg}
+.c5{left:1.5%;top:48%;rotate:-10deg}
+.c6{left:-1%;top:63%;width:200px;rotate:6deg}
+.c7{right:-2%;top:59%;width:200px;rotate:-6deg}
+.c8{left:15%;top:76%;width:250px;rotate:-5deg}
+.c9{right:20%;top:76%;rotate:8deg}
+.c10{left:39%;top:80%;width:min(420px,34vw);rotate:-3deg}
+.c11{left:79%;top:9%;rotate:10deg}
+.vid{aspect-ratio:16/9;border-radius:8px;position:relative;overflow:hidden;background:linear-gradient(160deg,#6a5240,#221d19 70%)}
+.vid::before{content:"";position:absolute;left:38%;top:20%;width:26%;height:80%;border-radius:40% 40% 0 0;background:linear-gradient(#3a3d45,#22242a)}
+.vid span{position:absolute;left:50%;bottom:10%;translate:-50% 0;font:800 13px "Inter Tight";white-space:nowrap;background:#111;padding:2px 8px;border-radius:4px;letter-spacing:.02em}
+.vid span em{font-style:normal;background:var(--y);color:#111;padding:0 4px;border-radius:3px}
+.ctl{display:flex;gap:6px;margin-top:8px}.ctl i{height:5px;border-radius:3px;background:#2a2a2a;flex:1}.ctl i:first-child{flex:.4;background:var(--y)}
+.mh{display:flex;align-items:center;gap:6px;font:500 11px "JetBrains Mono",monospace;color:var(--mute);margin-bottom:8px}
+.bub{background:#f4f4f0;color:#111;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:500;margin-bottom:8px;width:85%}
+.chart{background:#0d0d0d;border-radius:8px;padding:8px}
+.srch{border:1.5px solid var(--y);border-radius:7px;padding:5px 8px;font:500 12px "JetBrains Mono",monospace;margin-bottom:6px}
+.it{font-size:12px;padding:4px 8px;border-radius:5px;color:#bdbdb8}
+.it.on{background:var(--y);color:#111;font-weight:600}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.pg i{font:800 11px "Inter Tight";font-style:normal;text-align:center;padding:9px 0;border-radius:6px;color:#eee}
+.log{font:500 12.5px/1.75 "JetBrains Mono",monospace;color:#d8d8d4;padding:4px 6px}
+.log b{color:var(--y);font-weight:500}.log s{text-decoration:none;color:var(--grn)}.log u{text-decoration:none;color:var(--mute)}
+.tk{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;align-items:center;margin-top:5px;font:500 10px "JetBrains Mono",monospace;color:var(--mute)}
+.ln{height:18px;border-radius:4px;background:#1f1f1f;position:relative;overflow:hidden}
+.ln i{position:absolute;top:2px;bottom:2px;border-radius:3px}
+.ph2{position:absolute;top:-4px;bottom:-4px;left:46%;width:2px;background:var(--y)}
+.field .fl{pointer-events:auto;cursor:pointer;transition:border-color .3s,box-shadow .3s,scale .45s cubic-bezier(.2,.8,.2,1),translate .45s cubic-bezier(.2,.8,.2,1)}
+.field .fl:hover{translate:0 0 30px;border-color:var(--y);box-shadow:0 0 0 1px var(--y),0 0 28px #ffe50055,0 0 80px #ffe50022,0 30px 70px rgba(0,0,0,.7);scale:1.04;z-index:5}
+.fl .go{position:absolute;left:50%;bottom:-17px;translate:-50% 8px;opacity:0;background:var(--y);color:#111;font:700 13px Inter;white-space:nowrap;padding:6px 14px;border-radius:999px;box-shadow:0 6px 20px #ffe50055;transition:opacity .25s,translate .3s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.fl:hover .go{opacity:1;translate:-50% 0}
+.tile .go{bottom:-34px}
+.vid .kar{box-shadow:0 0 24px 3px #ffe50055,0 4px 0 #000;border-radius:.5em!important;padding:4px 8px!important}
+.vid .kar b{position:relative;z-index:1;padding:0 3px;font-weight:800;color:#fff;transition:color .3s}
+.vid .kar b.on{color:#111}
+.kbox{position:absolute;top:4px;bottom:4px;left:0;width:0;background:var(--y);border-radius:.22em;box-shadow:0 0 14px #ffe50088;transition:transform .55s cubic-bezier(.65,0,.35,1),width .55s cubic-bezier(.65,0,.35,1)}
+.dr{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 2.4s cubic-bezier(.45,0,.2,1) 1.4s forwards}
+.d2{animation-delay:1.6s}
+.vl{opacity:0;animation:fi .4s ease 3.6s forwards}
+.c3:hover .dr{animation:dr2 2s cubic-bezier(.45,0,.2,1) forwards}
+.c3:hover .d2{animation-delay:.15s}
+.c3:hover .vl{animation:fi2 .4s ease 1.8s both}
+@keyframes dr{to{stroke-dashoffset:0}}
+@keyframes dr2{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fi{to{opacity:1}}
+@keyframes fi2{from{opacity:0}to{opacity:1}}
+.lg{opacity:0;translate:0 4px;transition:opacity .3s,translate .3s}
+.lg.on{opacity:1;translate:0}
+.car{color:var(--y);animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+#ph2{animation:ph 6s linear infinite}
+@keyframes ph{from{left:0}to{left:100%}}
+.c4 .it{transition:background .2s,color .2s}
+.w{display:inline-block;transition:opacity .6s ease,filter .6s ease,translate .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*70ms)}
+.rv:not(.on) .w,.pre .w{opacity:0;filter:blur(10px);translate:0 .35em}
+.rv h2,h2.rv{transition-duration:.2s}
+.trn{position:fixed;inset:0;z-index:100;background:#0a0a0a;opacity:0;pointer-events:none;display:grid;place-items:center;transition:opacity .35s ease}
+.trn.on{opacity:1;pointer-events:auto}
+.trn i{width:10px;height:10px;border-radius:2px;background:var(--y);box-shadow:0 0 20px var(--y);animation:pu .8s ease-in-out infinite}
+@keyframes pu{50%{scale:1.6;opacity:.5}}
+.bx.flash{border-color:var(--y);box-shadow:0 0 0 1px var(--y),0 0 40px #ffe50044;transition:box-shadow .4s,border-color .4s}
+@media(max-width:1100px){.c3{left:58%}.c11{display:none}}
+@media(max-width:820px){.field{perspective:900px;perspective-origin:50% 60%}.c2,.c3,.c4,.c6,.c7,.c11{display:none}
+.c1{left:6%;top:9%;width:62vw;rotate:-4deg;--ry:10deg!important}
+.c8{left:auto;right:-8%;top:13%;width:200px;--z:-120px!important}
+.c5{left:4%;top:auto;bottom:24%}
+.c9{right:6%;top:auto;bottom:25%}
+.c10{left:8%;top:auto;bottom:4%;width:84vw;rotate:-3deg}
+.hero{min-height:max(760px,100svh)}
+.hc{padding-top:120px}}
+</style>
+<header class="hero pre" id="topo">
+  <div class="lights" id="lights" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i></div>
+  <div class="beam" aria-hidden="true"></div>
+  <div class="floor" aria-hidden="true"></div>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="vig" aria-hidden="true"></div>
+  <div class="field" aria-hidden="true"><div class="scene" id="scene"><div class="sway">
+    <div class="frag c1" style="--z:0px;--ry:18deg;--rx:0deg"><div class="flt" style="--dur:15s;--delay:-5.55s"><div class="fl" data-go="decupa" data-l="Pixel Decupa"><div class="vid"><span class="kar"><i class="kbox"></i><b>ISSO</b> <b>MUDA</b> <b>TUDO</b> <b>AGORA</b></span></div><div class="ctl"><i></i><i></i><i></i><i></i></div></div></div></div>
+    <div class="frag c2" style="--z:-220px;--ry:10deg;--rx:0deg"><div class="flt" style="--dur:16s;--delay:-5.92s"><div class="fl tile" data-go="instalar" data-l="Instalar"><svg width="36" height="36" viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#2a1a5e"/><rect x="1" y="1" width="38" height="38" rx="7" fill="none" stroke="#a998ff" stroke-width="1.5"/><text x="20" y="27" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="17" fill="#a998ff">Pr</text></svg></div></div></div>
+    <div class="frag c3" style="--z:-140px;--ry:-8deg;--rx:0deg"><div class="flt" style="--dur:17s;--delay:-6.29s"><div class="fl" data-go="bezier" data-l="Bezier Labs"><div class="chart"><svg viewBox="0 0 180 80" width="100%"><g stroke="#222"><line x1="10" y1="20" x2="175" y2="20"/><line x1="10" y1="45" x2="175" y2="45"/><line x1="10" y1="70" x2="175" y2="70"/></g><path class="dr" pathLength="1" d="M12 66 C30 64 40 58 50 58 S70 63 80 62 S100 46 110 44 S130 42 140 40 S160 26 172 16" fill="none" stroke="#ffe500" stroke-width="2.5" stroke-linecap="round"/><path class="dr d2" pathLength="1" d="M12 70 C30 68 40 66 50 66 S70 64 80 64 S100 58 110 58 S130 55 140 54 S160 48 172 44" fill="none" stroke="#a998ff" stroke-width="2" stroke-linecap="round"/><text class="vl" x="170" y="10" text-anchor="end" fill="#ffe500" font-size="9" font-weight="700" font-family="Inter">12,4 mil</text><text class="vl" x="170" y="38" text-anchor="end" fill="#a998ff" font-size="9" font-weight="700" font-family="Inter">6,8 mil</text></svg></div></div></div></div>
+    <div class="frag c4" style="--z:40px;--ry:-20deg;--rx:0deg"><div class="flt" style="--dur:14s;--delay:-5.18s"><div class="fl" data-go="console" data-l="Pixel Console"><div class="mh"><span class="plg xs" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"><rect width="30" height="30" rx="7" fill="#FEE70C"/><path d="M8 10l5 5-5 5" fill="none" stroke="#1F2121" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.9"/><path d="M15.5 21h7" fill="none" stroke="#1F2121" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.9"/></svg></span> Pixel Console</div><div class="srch">blur▏</div><div class="it on">Blur Dissolve</div><div class="it">Gaussian Blur</div><div class="it">Zoom Blur</div><div class="it">Radial Blur</div></div></div></div>
+    <div class="frag c5" style="--z:60px;--ry:20deg;--rx:0deg"><div class="flt" style="--dur:11s;--delay:-4.07s"><div class="fl tile" data-go="plugins" data-l="Plugins"><svg width="36" height="36" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#ffe500"/><path d="M9 8h22a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H17v4a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" fill="#111"/><rect x="17.5" y="14" width="9" height="9" rx="2" fill="#ffe500"/></svg></div></div></div>
+    <div class="frag c6" style="--z:-60px;--ry:22deg;--rx:0deg"><div class="flt" style="--dur:13s;--delay:-4.81s"><div class="fl" data-go="bezier" data-l="Bezier Labs"><div class="mh"><span class="plg xs" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"><rect width="30" height="30" rx="7" fill="#FEE70C"/><path d="M5 21.5h8.3M25 8.5h-8.3" fill="none" stroke="#1F2121" stroke-width="0.9" stroke-linecap="round"/><path d="M5 21.5C12.4 21.5 17.6 8.5 25 8.5" fill="none" stroke="#1F2121" stroke-width="1.7" stroke-linecap="round"/><circle cx="13.4" cy="21.5" r="1.05" fill="#1F2121"/><circle cx="16.6" cy="8.5" r="1.05" fill="#1F2121"/><circle cx="5" cy="21.5" r="1.55" fill="#1F2121"/><circle cx="25" cy="8.5" r="1.55" fill="#1F2121"/></svg></span> Bezier Labs</div><svg viewBox="0 0 200 110" width="100%"><rect width="200" height="110" rx="8" fill="#0f0f0f"/><g stroke="#222"><line x1="0" y1="37" x2="200" y2="37"/><line x1="0" y1="73" x2="200" y2="73"/></g><path d="M14 96C60 96 66 16 186 16" fill="none" stroke="#ffe500" stroke-width="3"/><line x1="14" y1="96" x2="66" y2="96" stroke="#777"/><line x1="186" y1="16" x2="100" y2="16" stroke="#777"/><circle cx="66" cy="96" r="5" fill="#fff"/><circle cx="100" cy="16" r="5" fill="#fff"/><circle r="4.5" fill="#ffe500"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="spline" keySplines=".6 0 .2 1;0 0 1 1" path="M14 96C60 96 66 16 186 16"/></circle></svg></div></div></div>
+    <div class="frag c7" style="--z:-40px;--ry:-22deg;--rx:0deg"><div class="flt" style="--dur:15.5s;--delay:-5.74s"><div class="fl" data-go="console" data-l="Pixel Console"><div class="mh">Aa Presets de texto</div><div class="pg"><i style="background:#2a2a2a">Bold</i><i style="background:#ffe500;color:#111">POP</i><i style="background:#3b2a5e">Neon</i><i style="background:#2a2a2a">Serif</i><i style="background:#1f3b2a">Glow</i><i style="background:#5e2a2a">Shake</i><i style="background:#2a2a2a">Type</i><i style="background:#2a3b5e">Wave</i><i style="background:#2a2a2a">Mono</i></div></div></div></div>
+    <div class="frag c8" style="--z:30px;--ry:12deg;--rx:4deg"><div class="flt" style="--dur:12s;--delay:-4.44s"><div class="fl" data-go="decupa" data-l="Pixel Decupa"><div class="mh" style="color:var(--y)"><span class="plg xs" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"><rect width="30" height="30" rx="7" fill="#FEE70C"/><path d="M7 13v4M10.5 10v10M19.5 8.5v13M23 12.5v5" fill="none" stroke="#1F2121" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 6.5v17" fill="none" stroke="#1F2121" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0.1 3.2"/><path d="M12.9 5.2h4.2L15 8z" fill="#1F2121" stroke="#1F2121" stroke-width="0.8" stroke-linejoin="round"/></svg></span> Pixel Decupa</div><div class="log" id="log"><div class="lg0">&gt; <span id="typ">cortar silêncios e legendar</span><span class="car">▏</span></div><div class="lg"><s>✓</s> analisar_audio <u>· 12 min</u></div><div class="lg"><s>✓</s> cortar_silencios <u>· 38</u></div><div class="lg"><s>✓</s> gerar_legendas <u>· 112</u></div><div class="lg"><b>✦ Pronto · 41 s</b></div></div></div></div></div>
+    <div class="frag c9" style="--z:80px;--ry:-16deg;--rx:0deg"><div class="flt" style="--dur:10.5s;--delay:-3.88s"><div class="fl tile" data-go="decupa" data-l="Pixel Decupa"><span class="plg" style="width:40px;height:40px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"><rect width="30" height="30" rx="7" fill="#FEE70C"/><path d="M7 13v4M10.5 10v10M19.5 8.5v13M23 12.5v5" fill="none" stroke="#1F2121" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 6.5v17" fill="none" stroke="#1F2121" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0.1 3.2"/><path d="M12.9 5.2h4.2L15 8z" fill="#1F2121" stroke="#1F2121" stroke-width="0.8" stroke-linejoin="round"/></svg></span></div></div></div>
+    <div class="frag c10" style="--z:-90px;--ry:0deg;--rx:10deg"><div class="flt" style="--dur:16.5s;--delay:-6.1s"><div class="fl" data-go="decupa" data-l="Pixel Decupa"><div class="mh">▤ Sequência 01 · cortes automáticos</div>
+      <div class="tk">V2<div class="ln"><i style="left:8%;width:14%;background:#c98bdb"></i><i style="left:44%;width:18%;background:#c98bdb"></i></div></div>
+      <div class="tk">V1<div class="ln"><i style="left:0;width:22%;background:#4f8df7"></i><i style="left:23%;width:30%;background:#4f8df7"></i><i style="left:54%;width:20%;background:#4f8df7"></i><i style="left:75%;width:24%;background:#4f8df7"></i><span class="ph2" id="ph2"></span></div></div>
+      <div class="tk">A1<div class="ln"><i style="left:0;width:22%;background:#5ccf7b"></i><i style="left:22.2%;width:.8%;background:#e2453c"></i><i style="left:23%;width:30%;background:#5ccf7b"></i><i style="left:53.2%;width:.8%;background:#e2453c"></i><i style="left:54%;width:20%;background:#5ccf7b"></i><i style="left:75%;width:24%;background:#5ccf7b"></i></div></div>
+      <div class="tk">C1<div class="ln"><i style="left:2%;width:16%;background:var(--y)"></i><i style="left:26%;width:24%;background:var(--y)"></i><i style="left:57%;width:14%;background:var(--y)"></i><i style="left:78%;width:18%;background:var(--y)"></i></div></div>
+    </div></div></div>
+    <div class="frag c11" style="--z:-260px;--ry:-10deg;--rx:0deg"><div class="flt" style="--dur:13.5s;--delay:-5.0s"><div class="fl tile" data-go="down" data-l="Pixel Downloader"><span class="plg" style="width:40px;height:40px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"><rect width="30" height="30" rx="7" fill="#FEE70C"/><path d="M15 6.5v11.5M10 13.4l5 5 5-5" fill="none" stroke="#1F2121" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 18.5v2.8a2.2 2.2 0 0 0 2.2 2.2h10.6a2.2 2.2 0 0 0 2.2-2.2v-2.8" fill="none" stroke="#1F2121" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div></div>
+  </div></div></div>
+  <div class="hc">
+    <h1>Dê um upgrade no <span class="pr">Pr</span>emiere</h1>
+    <p class="sub">Plugins da Pixel Labs que cortam silêncios, geram legendas, baixam mídia e animam com um clique. Direto no seu painel.</p>
+    <div class="hbtn">
+      <span class="chip"><span class="av"><span style="background:#ffe500">D</span><span style="background:#5ccf7b">C</span><span style="background:#4f8df7">B</span></span>4 plugins</span>
+      <a class="btn" href="#plugins">Conhecer os plugins ↗</a>
+      <span class="chip np">Para Windows · Premiere 2021+</span>
+    </div>
+  </div>
+</header>
+
+
+<style>
+.dm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:stretch;margin-top:36px}
+.dtabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.dtabs button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #2a2a2a;background:#121212;color:#bdbdb8;font:600 14px Inter;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.dtabs button{padding-left:8px}
+.dtabs button[aria-selected=true]{background:#f5f5f4;color:#111;border-color:#f5f5f4}
+.dinfo{display:flex;flex-direction:column;gap:18px}
+.dinfo h3{font-size:clamp(28px,3.4vw,40px)}
+.dq{margin:0;color:#d6d6d2;font-size:17px;border-left:2px solid var(--c);padding-left:14px}
+.dsteps{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.dsteps li{position:relative;overflow:hidden;background:#141414;border:1px solid #242424;border-radius:16px;padding:14px 16px 16px 58px;cursor:pointer;transition:border-color .3s,background .3s}
+.dsteps li b{position:absolute;left:16px;top:14px;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#222;color:#8a8a86;font:500 12px "JetBrains Mono",monospace;transition:background .3s,color .3s}
+.dsteps li h4{margin:0 0 2px;font:700 16px "Inter Tight",Inter}
+.dsteps li p{margin:0;color:var(--mute);font-size:14px;max-height:0;opacity:0;transition:max-height .45s ease,opacity .3s}
+.dsteps li.on{border-color:#363636;background:#181818}
+.dsteps li.on b{background:var(--c);color:#111}
+.dsteps li.on p{max-height:90px;opacity:1}
+.dsteps li .pb{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--c)}
+.dsteps li.on .pb{animation:pb var(--dur,4.2s) linear forwards}
+@keyframes pb{to{width:100%}}
+.dstage{position:relative;min-height:460px;border-radius:24px;overflow:hidden;background-color:var(--c);background-image:radial-gradient(rgba(0,0,0,.16) 1.2px,transparent 1.4px);background-size:12px 12px;transition:background-color .5s}
+.dstage::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0%,transparent 40%,rgba(0,0,0,.28));pointer-events:none}
+.dstage img{position:absolute;left:50%;top:36px;width:min(320px,78%);translate:-50% 30px;border-radius:12px 12px 0 0;box-shadow:0 24px 60px rgba(0,0,0,.5);opacity:0;transition:opacity .5s ease,translate .7s cubic-bezier(.2,.8,.2,1)}
+.dstage img.on{opacity:1;translate:-50% 0}
+.dmore{align-self:flex-start}
+@media(max-width:860px){.dm{grid-template-columns:1fr}.dstage{min-height:380px}}
+</style>
+<section class="band" id="demo">
+  <div class="wrap">
+    <h2>Veja cada plugin<br><i>em ação</i>.</h2>
+    <p class="sub">Escolha um plugin e acompanhe, passo a passo, como ele funciona dentro do Premiere.</p>
+    <div class="dtabs" role="tablist" id="dtabs"></div>
+    <div class="dm" id="dm">
+      <div class="dinfo"><h3 id="dname" class="ph3"></h3><p class="dq" id="dprob"></p><ol class="dsteps" id="dsteps"></ol><button class="btn dk dmore" id="dmore">Ver ficha completa ↗</button></div>
+      <div class="dstage" id="dstage" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ph{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.bill{display:inline-flex;background:#161616;border:1px solid #2a2a2a;border-radius:999px;padding:4px}
+.bill button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:#bdbdb8;font:600 14px Inter;cursor:pointer}
+.bill button[aria-pressed=true]{background:var(--y);color:#111}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.bx{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.bx h3{font-size:clamp(24px,2.4vw,30px)}
+.bx p{margin:0;color:var(--mute);font-size:15px}
+.s3{grid-column:span 3}.s2{grid-column:span 2}
+@media(max-width:980px){.s3,.s2{grid-column:span 3}}
+@media(max-width:640px){.bento{grid-template-columns:1fr}.s3,.s2{grid-column:auto}}
+.mock{margin-top:auto;background:#0f0f0f;border:1px solid #232323;border-radius:14px;padding:14px;min-height:150px}
+.pr2{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line)}
+.val{font:800 24px "Inter Tight";white-space:nowrap}
+.val small{font:500 14px Inter;color:var(--mute)}
+.pr2 .btn{min-height:42px;font-size:14px}
+.wav{display:flex;align-items:center;gap:2px;height:56px}
+.wav i{flex:1;border-radius:2px;background:var(--grn)}
+.wav i.x{background:var(--red);opacity:.75}
+.kv{display:flex;justify-content:space-between;font:500 12px "JetBrains Mono",monospace;color:var(--mute);padding:6px 0;border-bottom:1px dashed #262626}
+.kv b{color:var(--ink);font-weight:500}
+.url{display:flex;gap:8px;align-items:center;border:1px solid #2e2e2e;border-radius:8px;padding:8px 10px;font:500 12px "JetBrains Mono",monospace;color:#cfcfca;margin-bottom:10px}
+.url b{margin-left:auto;background:var(--y);color:#111;border-radius:5px;padding:2px 8px}
+.bar2{height:8px;border-radius:9px;background:#222;overflow:hidden;margin:8px 0}
+.bar2 i{display:block;height:100%;width:68%;background:var(--y)}
+.shot{display:flex;justify-content:center;align-items:flex-start;height:240px;margin-top:auto;padding:18px 18px 0;border:0;border-radius:14px;overflow:hidden;cursor:pointer;background-color:var(--c);background-image:radial-gradient(rgba(0,0,0,.16) 1.2px,transparent 1.4px);background-size:12px 12px;position:relative}
+.shot img{width:min(300px,100%);border-radius:10px 10px 0 0;box-shadow:0 14px 40px rgba(0,0,0,.45);transition:translate .5s cubic-bezier(.2,.8,.2,1)}
+.shot:hover img{translate:0 -8px}
+.shot::after{content:"";position:absolute;inset:auto 0 0;height:40px;background:linear-gradient(transparent,rgba(0,0,0,.25))}
+.bx .tag{color:var(--c,var(--mute))}
+.bx .tag::before{color:var(--c,var(--y))}
+.bt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lk{background:none;border:0;color:var(--mute);font:500 14px Inter;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:42px;padding:0 6px}
+.lk:hover{color:#fff}
+.btn.off{background:#262626;color:#8a8a86;cursor:default;transform:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;background:#202020;border:1px solid #2a2a2a;border-radius:8px;padding:4px 10px;color:#d6d6d2}
+.soon{border-style:dashed;justify-content:center;align-items:flex-start}
+.soon .tag::before{color:var(--mute)}
+.note{margin:18px 0 0;font-size:13px;color:#6f6f6b}
+</style>
+<section class="band" id="plugins">
+  <div class="wrap">
+    <div class="ph">
+      <div><h2>Toda ferramenta que faltava<br>no seu <i>Premiere</i>.</h2><p class="sub">Cada plugin resolve uma parte chata da edição. Assine só o que usa, ou todos no Pacote Pixel.</p></div>
+      <div class="bill" role="group" aria-label="Cobrança"><button id="bm" aria-pressed="true">Mensal</button><button id="ba" aria-pressed="false">Anual −40%</button></div>
+    </div>
+    <div class="bento" id="bento"></div>
+    <p class="note">Preços sugeridos. Os links de compra e de download entram quando a loja estiver no ar.</p>
+  </div>
+</section>
+
+
+
+<style>
+.whys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
+.why{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.why .ic{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:#1d1d1d;border:1px solid #2c2c2c;margin-bottom:8px}
+.why h3{font-size:20px}
+.why p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:980px){.whys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.whys{grid-template-columns:1fr}}
+</style>
+<section class="band" id="porque" style="padding-top:0">
+  <div class="wrap">
+    <h2>Pensado para quem<br><i>edita todo dia</i>.</h2>
+    <div class="whys">
+      <div class="why"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffe500" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M14 9v11"/></svg></span><h3>Dentro do Premiere</h3><p>Cada plugin abre como um painel ao lado da sua timeline. Nada de trocar de programa.</p></div>
+      <div class="why"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5ccf7b" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span><h3>Original intacto</h3><p>O Pixel Decupa sempre trabalha numa cópia. A sua sequência original não é tocada.</p></div>
+      <div class="why"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f8df7" stroke-width="2" stroke-linecap="round"><path d="M3 3l18 18M17.5 17.5H7a4 4 0 0 1-.9-7.9M10 6.2A5.5 5.5 0 0 1 18 10a3.5 3.5 0 0 1 3 4.6"/></svg></span><h3>Sem nuvem</h3><p>A transcrição roda no seu computador. O seu material não sai da sua máquina.</p></div>
+      <div class="why"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f2782a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>7 dias grátis</h3><p>Cada plugin tem o seu teste. É só entrar com o seu e-mail, sem cartão.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.inst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px;position:relative}
+.inst::before{content:"";position:absolute;left:4%;right:4%;top:34px;height:2px;background:repeating-linear-gradient(90deg,#333 0 8px,transparent 8px 14px)}
+.st{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.st .k{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--y);color:#111;font:500 13px "JetBrains Mono",monospace;margin-bottom:28px}
+.st h3{font-size:20px;margin-bottom:6px}
+.st p{margin:0;color:var(--mute);font-size:15px}
+.st code{font:500 13px "JetBrains Mono",monospace;background:#222;border-radius:5px;padding:1px 6px;color:var(--ink)}
+.badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.bd{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;justify-content:space-between;gap:16px;align-items:start}
+.bd h3{font-size:20px;margin:6px 0}
+.bd p{margin:0;color:var(--mute);font-size:15px}
+.pl{font:500 11px "JetBrains Mono",monospace;padding:3px 9px;border-radius:999px;background:rgba(255,229,0,.12);color:var(--y);white-space:nowrap}
+@media(max-width:900px){.inst{grid-template-columns:repeat(2,minmax(0,1fr))}.inst::before{display:none}}
+@media(max-width:560px){.inst,.badges{grid-template-columns:1fr}}
+</style>
+<section class="band" id="instalar" style="padding-top:0">
+  <div class="wrap">
+    <h2>Baixe grátis.<br>Teste por <i>7 dias</i>.</h2>
+    <div class="inst">
+      <div class="st"><span class="k">01</span><h3>Baixe grátis</h3><p>O instalador <code>.exe</code> instala o plugin direto no Premiere.</p></div>
+      <div class="st"><span class="k">02</span><h3>Instale</h3><p>Não precisa ser administrador do computador.</p></div>
+      <div class="st"><span class="k">03</span><h3>Abra</h3><p>No Premiere, vá em <code>Janela › Extensões</code>.</p></div>
+      <div class="st"><span class="k">04</span><h3>Entre com seu e-mail</h3><p>Confirme o e-mail e comece o teste de 7 dias, sem cartão.</p></div>
+    </div>
+    <div class="badges">
+      <div class="bd"><div><span class="tag">Compatível</span><h3>Premiere Pro 2021 ou mais novo</h3><p>No Windows 10 e 11. O Bezier Labs também funciona no After Effects.</p></div><span class="pl">Windows</span></div>
+      <div class="bd"><div><span class="tag">Licença</span><h3>Um computador por vez</h3><p>Trocou de máquina? O próprio plugin passa a licença para o computador novo.</p></div><span class="pl">Funciona offline por até 7 dias</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cmp{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,48px)}
+.rows{display:grid;gap:14px;margin-top:32px}
+.r{display:grid;grid-template-columns:minmax(130px,220px) minmax(0,1fr) 120px;gap:16px;align-items:center}
+.r .n{font-weight:600;font-size:15px}
+.tr{height:30px;border-radius:8px;background:#1d1d1d;overflow:hidden}
+.tr i{display:block;height:100%;border-radius:8px;background:#5a5a57;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.rows:not(.on) .tr i{width:0!important}
+.r.me .tr i{background:var(--y)}
+.r .p{text-align:right;font:800 22px "Inter Tight";white-space:nowrap}
+.r .p small{font:500 12px Inter;color:var(--mute)}
+.r.me .p{color:var(--y);font-size:28px}
+.r.me .tr i{background:linear-gradient(90deg,#ffb800,#ffe500 60%,#fff38a)!important;box-shadow:0 0 28px -2px rgba(255,229,0,.55);position:relative;overflow:hidden}
+.r.me .tr i::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);translate:-100% 0;animation:shn 3.2s ease-in-out 1.4s infinite}
+@keyframes shn{60%,100%{translate:100% 0}}
+.save{margin:18px 0 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#d6d6d2;font-size:16px}
+.save b{background:rgba(92,207,123,.14);color:#5ccf7b;border-radius:8px;padding:2px 10px;font-weight:700;white-space:nowrap}
+.sep{height:1px;background:var(--line);margin:4px 0}
+@media(max-width:600px){.r{grid-template-columns:minmax(0,1fr) auto}.r .tr{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="band" id="precos" style="padding-top:0">
+  <div class="wrap cmp">
+    <h2>Todos os plugins,<br>numa <i>assinatura só</i>.</h2>
+    <p class="sub">O Pacote Pixel junta os 4 plugins numa assinatura só, e sai mais barato que assinar cada um.</p>
+    <div class="rows" id="rows"></div>
+    <p class="save" id="save"></p>
+    <div class="hbtn" style="justify-content:flex-start"><span id="pkbtn"></span><span class="chip">7 dias grátis em cada plugin · sem cartão</span></div>
+  </div>
+</section>
+
+<style>
+.fq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:36px;align-items:start}
+@media(max-width:760px){.fq{grid-template-columns:1fr}}
+.col{display:grid;gap:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px}
+summary{list-style:none;cursor:pointer;padding:18px 54px 18px 20px;font-weight:600;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:16px;top:50%;translate:0 -50%;width:26px;height:26px;border-radius:50%;background:#222;display:grid;place-items:center;color:var(--mute)}
+details[open] summary::after{content:"−";background:var(--ink);color:#111}
+details p{margin:0;padding:0 20px 18px;color:var(--mute);font-size:15px}
+</style>
+<section class="band" id="duvidas" style="padding-top:0">
+  <div class="wrap">
+    <span class="tag">Dúvidas</span>
+    <h2>Tire suas <i>dúvidas</i>.</h2>
+    <div class="fq"><div class="col" id="q1"></div><div class="col" id="q2"></div></div>
+  </div>
+</section>
+
+<style>
+.end{padding-inline:max(2vw,12px)}
+.cta{max-width:1280px;margin:0 auto;background:radial-gradient(900px 500px at 85% 110%,#ffb800 0%,transparent 60%),radial-gradient(600px 400px at 0% 0%,#fff59a 0%,transparent 60%),var(--y);color:#111;border-radius:32px;padding:clamp(40px,6vw,88px) clamp(24px,5vw,72px);position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center;min-height:540px;box-shadow:0 40px 120px -40px rgba(255,229,0,.35)}
+.cta::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(0,0,0,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.06) 1px,transparent 1px);background-size:32px 32px;mask-image:radial-gradient(ellipse 70% 90% at 70% 50%,#000 30%,transparent 75%);pointer-events:none}
+.cta>*{position:relative}
+.cta h2{font-size:clamp(38px,5.6vw,76px);max-width:12ch}
+.cta p{margin:18px 0 22px;font-size:17px;max-width:46ch;color:#3b3713}
+.ccheck{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.ccheck li{display:flex;align-items:center;gap:8px;background:rgba(17,17,17,.08);border:1px solid rgba(17,17,17,.12);border-radius:999px;padding:7px 14px 7px 8px;font-weight:600;font-size:14px}
+.ccheck li::before{content:"✓";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#111;color:var(--y);font-size:12px}
+.cbt{display:flex;gap:10px;flex-wrap:wrap}
+.cta .btn{background:#111;color:var(--y);min-height:52px;padding:0 24px;font-size:16px}
+.cta .btn.bo{height:auto;border-radius:999px;background:transparent;color:#111;box-shadow:inset 0 0 0 1.5px #111}
+.cta .btn.bo::after{display:none}
+.cart{position:relative;height:440px;perspective:1200px}
+.cfan{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .2s linear}
+.cfan figure{position:absolute;left:50%;bottom:-40px;width:190px;margin:0;border-radius:14px;overflow:hidden;background:#151515;box-shadow:0 30px 60px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.4);transform-origin:50% 120%;translate:-50% 0;rotate:var(--r);transition:rotate .6s cubic-bezier(.2,.8,.2,1),translate .6s cubic-bezier(.2,.8,.2,1)}
+.cfan figure img{display:block;width:100%;height:330px;object-fit:cover;object-position:top}
+.cfan figure figcaption{position:absolute;left:10px;bottom:52px;background:var(--c);color:#111;font:700 12px Inter;padding:4px 10px;border-radius:999px;opacity:0;transition:opacity .3s}
+.cta:hover .cfan figure{rotate:calc(var(--r) * 1.6)}
+.cta:hover .cfan figure figcaption{opacity:1}
+.cfan figure:nth-child(1){--r:-16deg;z-index:1}
+.cfan figure:nth-child(2){--r:-5deg;z-index:2}
+.cfan figure:nth-child(3){--r:6deg;z-index:3}
+.cfan figure:nth-child(4){--r:17deg;z-index:4}
+.cpx{position:absolute;width:14px;height:14px;background:#111;border-radius:3px;animation:cpx 6s ease-in-out infinite}
+@keyframes cpx{50%{translate:0 -14px;opacity:.35}}
+.cbadge{position:absolute;right:6%;top:8%;z-index:5;display:flex;align-items:center;gap:10px;background:#111;color:#fff;border-radius:16px;padding:10px 14px 10px 10px;box-shadow:0 20px 40px rgba(0,0,0,.3);rotate:4deg;font:600 14px Inter}
+.cbadge small{display:block;color:#9a9a96;font-weight:500;font-size:12px}
+@media(max-width:860px){.cta{grid-template-columns:1fr;min-height:0}.cart{height:340px}.cfan figure{width:150px}.cfan figure img{height:260px}}
+footer{padding:64px max(4vw,16px) 28px;overflow:hidden}
+.wm{font:700 clamp(56px,14vw,220px)/1 Silkscreen,monospace;letter-spacing:.02em;text-align:center;margin:40px 0 0;background:linear-gradient(#2a2a2a,#0a0a0a 85%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;white-space:nowrap}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:40px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+.cols h4{margin:0 0 12px;font:500 12px "JetBrains Mono",monospace;color:#6f6f6b;text-transform:uppercase;letter-spacing:.08em}
+.cols a,.cols span{display:block;color:#c9c9c5;text-decoration:none;font-size:14px;padding:4px 0}
+.cols a:hover{color:#fff}
+.cols a.fpl{display:flex;align-items:center;gap:8px}
+.copy{padding-top:22px;font:500 12px "JetBrains Mono",monospace;color:#6f6f6b}
+@media(max-width:700px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="end">
+  <section class="cta" id="cta">
+    <div>
+      <h2>Pronto para tirar o trabalho repetitivo da edição?</h2>
+      <p>Premiere Pro 2021 ou mais novo, no Windows. Teste qualquer plugin grátis por 7 dias, sem cartão.</p>
+      <ul class="ccheck"><li>7 dias grátis</li><li>Sem cartão</li><li>Cancele quando quiser</li></ul>
+      <div class="cbt"><a class="btn" href="#plugins">Conhecer os plugins ↗</a><a class="btn bo" href="#precos">Ver preços</a></div>
+    </div>
+    <div class="cart" aria-hidden="true">
+      <i class="cpx" style="left:4%;top:14%"></i><i class="cpx" style="left:12%;top:60%;width:10px;height:10px;animation-delay:-2s"></i><i class="cpx" style="right:2%;top:46%;width:18px;height:18px;animation-delay:-4s"></i><i class="cpx" style="left:40%;top:2%;width:8px;height:8px;animation-delay:-1s"></i>
+      <div class="cbadge"><svg width="34" height="34" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#ffe500"/><path d="M9 8h22a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H17v4a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" fill="#111"/><rect x="17.5" y="14" width="9" height="9" rx="2" fill="#ffe500"/></svg><span>4 plugins<small>no Pacote Pixel</small></span></div>
+      <div class="cfan" id="cfan">
+        <figure style="--c:#F97316"><img src="img/bezier-1.webp" alt="" loading="lazy"><figcaption>Bezier Labs</figcaption></figure>
+        <figure style="--c:#3B82F6"><img src="img/console-1c.webp" alt="" loading="lazy" style="object-position:left top"><figcaption>Pixel Console</figcaption></figure>
+        <figure style="--c:#FEE70C"><img src="img/down-1.webp" alt="" loading="lazy"><figcaption>Pixel Downloader</figcaption></figure>
+        <figure style="--c:#4FD18C"><img src="img/decupa-1.webp" alt="" loading="lazy"><figcaption>Pixel Decupa</figcaption></figure>
+      </div>
+    </div>
+  </section>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="ft"><div class="soc fsoc"><a data-soc="youtube" aria-label="YouTube"><span class="sic"><svg width="20" height="20" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ff3b30"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg></span></a><a data-soc="instagram" aria-label="Instagram"><span class="sic"><svg width="20" height="20" viewBox="0 0 24 24"><defs><linearGradient id="igg2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".45" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5" fill="url(#igg2)"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17" cy="7" r="1.2" fill="#fff"/></svg></span></a><a data-soc="tiktok" aria-label="TikTok"><span class="sic"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M14.5 3h2.8a4.2 4.2 0 0 0 3.7 3.7v2.9a7 7 0 0 1-3.7-1.2v6.3a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3a2.7 2.7 0 1 0 1.9 2.6z" fill="#25f4ee" transform="translate(-.6 -.4)"/><path d="M14.5 3h2.8a4.2 4.2 0 0 0 3.7 3.7v2.9a7 7 0 0 1-3.7-1.2v6.3a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3a2.7 2.7 0 1 0 1.9 2.6z" fill="#fe2c55" transform="translate(.6 .4)"/><path d="M14.5 3h2.8a4.2 4.2 0 0 0 3.7 3.7v2.9a7 7 0 0 1-3.7-1.2v6.3a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3a2.7 2.7 0 1 0 1.9 2.6z" fill="#fff"/></svg></span></a><a data-soc="discord" aria-label="Discord"><span class="sic"><svg width="20" height="20" viewBox="0 0 24 24" fill="#7b83f6"><path d="M19 6.5A15 15 0 0 0 15.3 5l-.5 1a13 13 0 0 0-5.6 0l-.5-1A15 15 0 0 0 5 6.5 16 16 0 0 0 2.3 17a15 15 0 0 0 4.6 2.3l1-1.6a9 9 0 0 1-1.5-.7l.4-.3a11 11 0 0 0 10.4 0l.4.3-1.5.7 1 1.6A15 15 0 0 0 21.7 17 16 16 0 0 0 19 6.5zM9 14.6c-.9 0-1.6-.8-1.6-1.8S8.1 11 9 11s1.6.8 1.6 1.8-.7 1.8-1.6 1.8zm6 0c-.9 0-1.6-.8-1.6-1.8S14.1 11 15 11s1.6.8 1.6 1.8-.7 1.8-1.6 1.8z"/></svg></span></a><a data-soc="whatsapp" aria-label="WhatsApp"><span class="sic"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z" fill="#25d366"/><path d="M9.2 7.4c-.2-.5-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7c0 1.6 1.2 3.1 1.3 3.3s2.3 3.6 5.6 4.9c2.8 1.1 3.3.9 4 .8s2-.8 2.2-1.6.3-1.5.2-1.6-.3-.2-.6-.4-1.9-.9-2.2-1-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8 8 0 0 1-2.3-1.4 8.8 8.8 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.5-.6a2 2 0 0 0 .3-.5.5.5 0 0 0 0-.5c-.1-.2-.7-1.8-1-2.4z" fill="#fff"/></svg></span></a><a data-soc="email" aria-label="E-mail"><span class="sic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a998ff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span></a></div><a class="logo" href="#topo"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#ffe500"/><path d="M9 8h22a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H17v4a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" fill="#111"/><rect x="17.5" y="14" width="9" height="9" rx="2" fill="#ffe500"/></svg><b>PIXEL LABS</b></a></div>
+    <div class="cols">
+      <div><h4>Plugins</h4><a href="#p-decupa" data-open="decupa" class="fpl"><span class="plg xs" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"><rect width="30" height="30" rx="7" fill="#FEE70C"/><path d="M7 13v4M10.5 10v10M19.5 8.5v13M23 12.5v5" fill="none" stroke="#1F2121" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 6.5v17" fill="none" stroke="#1F2121" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0.1 3.2"/><path d="M12.9 5.2h4.2L15 8z" fill="#1F2121" stroke="#1F2121" stroke-width="0.8" stroke-linejoin="round"/></svg></span> Pixel Decupa</a><a href="#p-down" data-open="down" class="fpl"><span class="plg xs" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"><rect width="30" height="30" rx="7" fill="#FEE70C"/><path d="M15 6.5v11.5M10 13.4l5 5 5-5" fill="none" stroke="#1F2121" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 18.5v2.8a2.2 2.2 0 0 0 2.2 2.2h10.6a2.2 2.2 0 0 0 2.2-2.2v-2.8" fill="none" stroke="#1F2121" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Pixel Downloader</a><a href="#p-console" data-open="console" class="fpl"><span class="plg xs" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"><rect width="30" height="30" rx="7" fill="#FEE70C"/><path d="M8 10l5 5-5 5" fill="none" stroke="#1F2121" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.9"/><path d="M15.5 21h7" fill="none" stroke="#1F2121" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.9"/></svg></span> Pixel Console</a><a href="#p-bezier" data-open="bezier" class="fpl"><span class="plg xs" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"><rect width="30" height="30" rx="7" fill="#FEE70C"/><path d="M5 21.5h8.3M25 8.5h-8.3" fill="none" stroke="#1F2121" stroke-width="0.9" stroke-linecap="round"/><path d="M5 21.5C12.4 21.5 17.6 8.5 25 8.5" fill="none" stroke="#1F2121" stroke-width="1.7" stroke-linecap="round"/><circle cx="13.4" cy="21.5" r="1.05" fill="#1F2121"/><circle cx="16.6" cy="8.5" r="1.05" fill="#1F2121"/><circle cx="5" cy="21.5" r="1.55" fill="#1F2121"/><circle cx="25" cy="8.5" r="1.55" fill="#1F2121"/></svg></span> Bezier Labs</a></div>
+      <div><h4>Preços</h4><a href="#precos">Pacote Pixel</a><a href="#plugins">Mensal</a><a href="#plugins">Anual −40%</a></div>
+      <div><h4>Ajuda</h4><a href="#instalar">Como instalar</a><a href="#instalar">Teste grátis</a><a href="#duvidas">Dúvidas</a></div>
+    </div>
+    <div class="wm" aria-hidden="true">PIXEL LABS</div>
+    <div class="copy">© 2026 Pixel Labs. Adobe e Premiere Pro são marcas da Adobe Inc.</div>
+  </div>
+</footer>
+<div class="trn" id="tr" aria-hidden="true"><i></i></div>
+<style>
+.mdw{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .3s}
+.mdw.on{opacity:1;pointer-events:auto}
+.md{position:relative;width:min(980px,100%);max-height:calc(100svh - 32px);overflow:auto;background:#111;border:1px solid #2a2a2a;border-radius:26px;box-shadow:0 40px 120px rgba(0,0,0,.7);translate:0 24px;scale:.97;transition:translate .45s cubic-bezier(.2,.8,.2,1),scale .45s cubic-bezier(.2,.8,.2,1);scrollbar-width:thin}
+.mdw.on .md{translate:0;scale:1}
+.mdx{position:sticky;top:14px;float:right;margin:14px 14px 0 0;z-index:2;background:#1b1b1b}
+.mhd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding:28px 28px 0}
+.mhd h3{font-size:clamp(32px,4vw,46px);margin:8px 0 10px}
+.mhd p{margin:0;color:var(--mute);font-size:16px}
+.mpr{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.mart{height:300px;border-radius:18px;background-color:var(--c);background-image:radial-gradient(rgba(0,0,0,.16) 1.2px,transparent 1.4px);background-size:12px 12px;display:flex;justify-content:center;align-items:flex-start;padding:20px 20px 0;overflow:hidden}
+.mart img{width:min(290px,100%);border-radius:10px 10px 0 0;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.mbd{padding:28px;display:grid;gap:28px}
+.mbd h4{margin:0 0 12px;font:500 12px "JetBrains Mono",monospace;color:#8a8a86;text-transform:uppercase;letter-spacing:.08em}
+.prob{font:600 clamp(18px,2vw,22px)/1.35 "Inter Tight",Inter;letter-spacing:-.01em;margin:0;max-width:60ch}
+.mps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mps div,.mrc div{background:#181818;border:1px solid #262626;border-radius:16px;padding:16px}
+.mps b{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--c);color:#111;font:500 13px "JetBrains Mono",monospace;margin-bottom:14px}
+.mps h5,.mrc h5{margin:0 0 4px;font:700 16px "Inter Tight",Inter}
+.mps p,.mrc p{margin:0;color:var(--mute);font-size:14px}
+.mrc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mshots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.mshots figure{flex:none;margin:0;scroll-snap-align:start;width:240px}
+.mshots img{width:100%;border-radius:12px;border:1px solid #262626;display:block}
+.mshots figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.mfq{display:grid;gap:10px}
+@media(max-width:760px){.mhd{grid-template-columns:1fr}.mart{height:220px}.mps,.mrc{grid-template-columns:1fr}}
+</style>
+<div class="mdw" id="mdw"><div class="md" id="md" role="dialog" aria-modal="true" aria-labelledby="mdt"></div></div>
+
+<script>
+{
+// ===== CONFIGURAÇÃO DA LOJA =====
+// Cole aqui os links quando a loja estiver no ar. Link vazio = botão "Em breve".
+const LOJA={
+ downloads:'', // endereço da pasta pública com os instaladores .exe (ex.: https://.../download/)
+ // Redes sociais: cole o endereço de cada uma. Vazio = o ícone aparece, mas não leva a lugar nenhum.
+ redes:{youtube:'',instagram:'',tiktok:'',discord:'',whatsapp:'',email:''}, // e-mail: só o endereço, ex.: contato@seudominio.com
+ compra:{
+  'pixel-decupa':{mensal:'',anual:''},
+  'pixel-downloader':{mensal:'',anual:''},
+  'pixel-console':{mensal:'',anual:''},
+  'bezier-labs':{mensal:'',anual:''},
+  'pacote-pixel':{mensal:'',anual:''}
+ }
+};
+const P=[{"ui": "decupa", "slug": "pixel-decupa", "s": "s3", "c": "#4FD18C", "n": "Pixel Decupa", "m": 14.9, "a": 107.9, "t": "Decupagem e legendas", "d": "Corta silêncios, separa as falas e cria legendas da sua sequência sozinho.", "req": ["Premiere Pro 2021 ou mais novo", "Windows 10 ou 11", "Funciona sem internet depois de instalado"], "prob": "Horas de material bruto para assistir, marcar e cortar à mão antes de começar a editar de verdade.", "passos": [["Escolha o material", "A sequência inteira, um clipe ou o que estiver selecionado no painel Projeto."], ["Ajuste o corte", "Quanto de silêncio vira corte, quanto de respiro fica antes e depois de cada fala."], ["Decupe", "O plugin cria uma cópia decupada. A sequência original fica intacta."]], "rec": [["Corte de silêncio", "Tira as pausas longas e mantém um respiro natural nas falas."], ["Vídeo roteirizado", "Encontra as tentativas repetidas da mesma frase e deixa só a última, que costuma ser a boa."], ["Legendas", "Transcreve a fala e cria a faixa de legenda do Premiere, pronta para editar."], ["Legenda traduzida", "Gera uma segunda faixa em outro idioma, com os mesmos tempos."], ["Cores por tipo", "Fala, B-roll, insert e silêncio ganham cores diferentes na timeline."], ["Sem nuvem", "A transcrição roda no seu computador. O material não sai da sua máquina."]], "duv": [["Ele apaga alguma coisa do meu projeto?", "Não. Ele sempre trabalha numa cópia da sequência."], ["Em quais idiomas transcreve?", "Português, inglês, espanhol e outros idiomas comuns."]], "imgs": [["img/decupa-1.webp", "Escolha o material e o idioma"], ["img/decupa-2.webp", "Legendas do seu jeito"], ["img/decupa-3.webp", "Escolha o tema dos painéis"]], "inst": "PixelDecupa-Instalador.exe"}, {"ui": "down", "slug": "pixel-downloader", "s": "s3", "c": "#FEE70C", "n": "Pixel Downloader", "m": 9.9, "a": 71.9, "t": "Download de mídia", "d": "Baixa vídeos e áudios do YouTube, Instagram e TikTok direto para a timeline.", "req": ["Premiere Pro 2021 ou mais novo", "Windows 10 ou 11", "Internet para baixar"], "prob": "Sair do Premiere, abrir um site de download, esperar, achar o arquivo e importar. Toda vez que precisa de um take.", "passos": [["Cole o link", "Do YouTube, Instagram ou TikTok. O plugin mostra a capa, a duração e as qualidades disponíveis."], ["Escolha como quer", "Qualidade, com ou sem som, só o áudio em MP3 ou WAV, e em qual trilha ele entra."], ["Clique em Baixar", "O arquivo vai para a pasta do projeto e entra na timeline, no ponto onde está a agulha."]], "rec": [["Até 4K", "Lista as qualidades reais do vídeo. Converte para H.264 quando o Premiere não abriria o arquivo."], ["Só o áudio", "Baixa a música ou a fala em M4A, MP3 320 kbps ou WAV."], ["Sem marca d'água", "No TikTok, escolhe a versão sem marca d'água quando ela existe."], ["Organizado", "Tudo vai para a pasta Pixel Media, ao lado do projeto. Nada se perde em Downloads."], ["Carrossel do Instagram", "Em posts com vários vídeos, você escolhe qual baixar."], ["Sempre atualizado", "O motor de download se atualiza sozinho quando YouTube e Instagram mudam."]], "duv": [["Preciso estar logado no Instagram?", "Para alguns posts, sim. Nos Ajustes você escolhe o navegador em que já está logado e o plugin usa esse login, sem pedir senha."], ["Funciona no Mac?", "Por enquanto, só no Windows."]], "imgs": [["img/down-1.webp", "Cole o link e veja o vídeo"], ["img/down-2.webp", "Ou baixe só o áudio"]], "inst": "PixelDownloader-Instalador.exe"}, {"ui": "console", "slug": "pixel-console", "s": "s2", "c": "#3B82F6", "n": "Pixel Console", "m": 9.9, "a": 71.9, "t": "Efeitos e atalhos", "d": "Uma busca rápida para aplicar efeitos, transições e presets sem procurar em menus.", "req": ["Premiere Pro 2020 ou mais novo", "Windows 10 ou 11"], "prob": "Abrir o painel de efeitos, digitar, arrastar para o clipe. Dezenas de vezes por vídeo.", "passos": [["Aperte o atalho", "Ctrl + Espaço abre uma janela de busca em qualquer lugar do Premiere."], ["Digite o começo do nome", "Efeitos, transições e os seus presets aparecem na hora."], ["Aperte Enter", "Aplica no clipe selecionado ou insere na agulha. A janela fecha sozinha."]], "rec": [["Tudo numa busca", "Efeitos de vídeo e áudio, transições e presets .prfpset das suas pastas."], ["Transições no ponto certo", "Enter coloca no fim do clipe, Shift + Enter no começo, Ctrl + Enter nos dois."], ["Presets de texto", "Salve um título com som e estilo e insira de novo com um atalho."], ["Favoritos e recentes", "O que você mais usa fica no topo."], ["Atalhos seus", "Troque as teclas pelo que for mais confortável para você."]], "duv": [["O atalho briga com o Premiere?", "Não. Ctrl + Espaço não é usado pelo Premiere, e você pode trocar se quiser."], ["Funciona com os meus presets?", "Sim. Aponte as pastas onde eles estão e o Console encontra todos."]], "imgs": [["img/console-1.webp", "Digite e ache o efeito na hora"], ["img/console-2.webp", "Transições e presets na mesma busca"]], "inst": "PixelConsole-Instalador.exe"}, {"ui": "bezier", "slug": "bezier-labs", "s": "s2", "c": "#F97316", "n": "Bezier Labs", "m": 9.9, "a": 71.9, "t": "Animação", "d": "Curvas de animação desenhadas à mão e aplicadas nos keyframes com um clique.", "req": ["Premiere Pro 2021 ou mais novo", "After Effects 2021 ou mais novo", "Windows 10 ou 11"], "prob": "O editor de curvas do Premiere é pequeno e difícil. Animações acabam com o mesmo movimento duro de sempre.", "passos": [["Selecione os keyframes", "No Premiere ou no After Effects, como você já faz."], ["Desenhe a curva", "Arraste as alças no gráfico ou escolha um preset. A bolinha mostra o movimento."], ["Aplique", "Um clique e a curva vai para todos os keyframes selecionados."]], "rec": [["Gráfico grande", "Veja e ajuste a curva de valor ou de velocidade com precisão."], ["Quique, mola e overshoot", "Movimentos que o Premiere não faz sozinho, com força ajustável."], ["Presets", "Salve as suas curvas, importe e exporte para usar em outro computador."], ["Capturar", "No After Effects, leia a curva de uma animação pronta e reutilize."], ["Inverter keys", "Inverte a animação no tempo sem refazer nada."]], "duv": [["Funciona no After Effects também?", "Sim. A mesma licença vale nos dois programas."], ["Consigo apagar o que apliquei?", "Sim. O botão de lixeira remove os keyframes criados pelo Bezier Labs."]], "imgs": [["img/bezier-1.webp", "Desenhe a curva ou escolha um preset"], ["img/bezier-2.webp", "Quique, mola e overshoot"]], "inst": "BezierLabs-Instalador.exe"}];
+const LOGO={"decupa": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 30 30\"><rect width=\"30\" height=\"30\" rx=\"7\" fill=\"#FEE70C\"/><path d=\"M7 13v4M10.5 10v10M19.5 8.5v13M23 12.5v5\" fill=\"none\" stroke=\"#1F2121\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M15 6.5v17\" fill=\"none\" stroke=\"#1F2121\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-dasharray=\"0.1 3.2\"/><path d=\"M12.9 5.2h4.2L15 8z\" fill=\"#1F2121\" stroke=\"#1F2121\" stroke-width=\"0.8\" stroke-linejoin=\"round\"/></svg>", "down": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 30 30\"><rect width=\"30\" height=\"30\" rx=\"7\" fill=\"#FEE70C\"/><path d=\"M15 6.5v11.5M10 13.4l5 5 5-5\" fill=\"none\" stroke=\"#1F2121\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M7.5 18.5v2.8a2.2 2.2 0 0 0 2.2 2.2h10.6a2.2 2.2 0 0 0 2.2-2.2v-2.8\" fill=\"none\" stroke=\"#1F2121\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "console": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 30 30\"><rect width=\"30\" height=\"30\" rx=\"7\" fill=\"#FEE70C\"/><path d=\"M8 10l5 5-5 5\" fill=\"none\" stroke=\"#1F2121\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.9\"/><path d=\"M15.5 21h7\" fill=\"none\" stroke=\"#1F2121\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.9\"/></svg>", "bezier": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 30 30\"><rect width=\"30\" height=\"30\" rx=\"7\" fill=\"#FEE70C\"/><path d=\"M5 21.5h8.3M25 8.5h-8.3\" fill=\"none\" stroke=\"#1F2121\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><path d=\"M5 21.5C12.4 21.5 17.6 8.5 25 8.5\" fill=\"none\" stroke=\"#1F2121\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><circle cx=\"13.4\" cy=\"21.5\" r=\"1.05\" fill=\"#1F2121\"/><circle cx=\"16.6\" cy=\"8.5\" r=\"1.05\" fill=\"#1F2121\"/><circle cx=\"5\" cy=\"21.5\" r=\"1.55\" fill=\"#1F2121\"/><circle cx=\"25\" cy=\"8.5\" r=\"1.55\" fill=\"#1F2121\"/></svg>"};
+const lgo=(k,c="plg")=>`<span class="${c}" aria-hidden="true">${LOGO[k]}</span>`;
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const buyBtn=(slug,label)=>{const u=(LOJA.compra[slug]||{})[y?'anual':'mensal'];return u?`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${label} ↗</a>`:`<span class="btn off" aria-disabled="true">Em breve</span>`};
+const dlBtn=p=>LOJA.downloads?`<a class="btn dk" href="${esc(LOJA.downloads+p.inst)}">Baixar grátis ↓</a>`:`<span class="btn off" aria-disabled="true">Baixar grátis · em breve</span>`;
+const brl=v=>'R$ '+v.toFixed(2).replace('.',',');
+let y=false;
+const pk={m:29.9,a:215.9};
+const draw=()=>{
+ document.getElementById('bento').innerHTML=P.map(p=>`<article class="bx ${p.s}" id="p-${p.ui}" style="--c:${p.c}"><span class="tag">${p.t}</span><h3 class="ph3">${lgo(p.ui)}${p.n}</h3><p>${p.d}</p><div class="chips">${p.rec.slice(0,3).map(r=>`<span>${r[0]}</span>`).join('')}</div><button class="shot" data-open="${p.ui}" aria-label="Ver detalhes do ${p.n}"><img src="${p.imgs[0][0]}" alt="Tela do ${p.n}: ${p.imgs[0][1]}" loading="lazy"></button><div class="pr2"><span class="val">${y?brl(p.a)+'<small>/ano</small>':brl(p.m)+'<small>/mês</small>'}</span><div class="bt"><button class="lk" data-open="${p.ui}">Como funciona</button>${buyBtn(p.slug,'Assinar')}</div></div></article>`).join('')
+ +`<article class="bx s2 soon"><span class="tag">Em breve</span><h3>Mais plugins a caminho</h3><p>A Pixel Labs segue criando ferramentas para tirar o trabalho repetitivo da edição.</p></article>`;
+ document.getElementById('pkbtn').innerHTML=buyBtn('pacote-pixel','Assinar o Pacote Pixel');
+ const rows=P.map(p=>({n:p.n,v:y?p.a:p.m,c:p.c}));
+ const tot=rows.reduce((s,r)=>s+r.v,0),pv=y?pk.a:pk.m,u=y?'/ano':'/mês';
+ const all=[...rows,{n:'Todos separados',v:tot,sep:1},{n:'Pacote Pixel',v:pv,me:1}];
+ document.getElementById('save').innerHTML=`<span>Com o Pacote Pixel você economiza</span> <b>${brl(tot-pv)}${u}</b> <span>em vez de assinar cada plugin.</span>`;
+ document.getElementById('rows').innerHTML=all.map(r=>`${r.sep?'<div class="sep"></div>':''}<div class="r${r.me?' me':''}"><span class="n">${r.n}</span><div class="tr"><i style="width:${(r.v/tot*100).toFixed(1)}%"></i></div><span class="p">${brl(r.v)}<small>${u}</small></span></div>`).join('');
+};
+const bm=document.getElementById('bm'),ba=document.getElementById('ba');
+const set=v=>{y=v;bm.setAttribute('aria-pressed',!v);ba.setAttribute('aria-pressed',v);draw();document.getElementById('rows').classList.add('on');applyLang(LANG)};
+bm.addEventListener('click',()=>set(false));ba.addEventListener('click',()=>set(true));
+const F=[["Posso testar antes de pagar?", "Sim. Baixe o plugin, instale e entre com seu e-mail: você usa tudo por 7 dias, sem cartão. Cada plugin tem o seu teste."], ["Por que preciso confirmar o e-mail?", "É pela sua conta que o plugin sabe se você está no teste ou é assinante. A confirmação garante que o e-mail é seu, e é por ele que a sua compra é encontrada."], ["Posso usar um e-mail temporário?", "Para assinar, pode. Mas o teste grátis só vale para e-mails pessoais (Gmail, Outlook, iCloud ou do seu domínio), um teste por pessoa e por computador."], ["Comprei. Como o plugin libera?", "Assine com o mesmo e-mail da sua conta. Em seguida, abra o plugin e toque em Tentar de novo: ele libera sozinho, sem código para digitar."], ["Em quantos computadores posso usar?", "Em um computador por vez. Se trocar de máquina, o próprio plugin deixa você passar a licença para o computador novo."], ["Funciona sem internet?", "Sim, por até 7 dias seguidos. Depois disso, ele precisa se conectar uma vez para confirmar a assinatura."], ["Posso cancelar quando quiser?", "Sim. O plugin continua funcionando até o fim do período que você já pagou."], ["Qual a diferença entre mensal e anual?", "No anual você paga uma vez por ano e sai mais barato que doze meses do mensal."], ["Tenho um plugin e quero o pacote. Como faço?", "Assine o Pacote Pixel e cancele a assinatura avulsa. As licenças ficam todas na mesma conta."], ["Funciona no Mac?", "Por enquanto, só no Windows 10 e 11."]];
+const h=([q,a],i)=>`<details${i===0?' open':''}><summary>${q}</summary><p>${a}</p></details>`;
+document.getElementById('q1').innerHTML=F.filter((_,i)=>i%2===0).map(h).join('');
+document.getElementById('q2').innerHTML=F.filter((_,i)=>i%2===1).map((f)=>h(f,1)).join('');
+draw();
+const splitW=el=>{let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const w=document.createElement('span');w.className='w';w.style.setProperty('--i',i++);w.textContent=t;f.append(w)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR'){if(c.classList.contains('pr')){c.classList.add('w');c.style.setProperty('--i',i++)}else walk(c)}})};walk(el)};
+document.querySelectorAll('h1,h2').forEach(h=>{h._pt=h.innerHTML;splitW(h)});
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rowsEl=document.getElementById('rows');
+if(!rm&&'IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -60px 0px'});
+ const groups=['.why','#demo .sub','.dtabs','.dm','.save','#plugins .sub','#plugins .bill','.bx','.cmp','.st','.bd','details','.cta','.cols>div'];
+ groups.forEach(q=>document.querySelectorAll(q).forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)}));
+ io.observe(rowsEl);
+}else rowsEl.classList.add('on');
+const hero=document.getElementById('topo'),hc=hero.querySelector('h1');
+{let r=7;const rnd=()=>(r=r*16807%2147483647)/2147483647;document.getElementById('stars').innerHTML=Array.from({length:46},()=>`<i style="left:${(rnd()*100).toFixed(1)}%;top:${(rnd()*100).toFixed(1)}%;opacity:${(.08+rnd()*.3).toFixed(2)};scale:${(.6+rnd()*1.2).toFixed(2)}"></i>`).join('')}
+const lightsEl=document.getElementById('lights'),starsEl=document.getElementById('stars');let lx=0,ly=0;
+const cards=[...hero.querySelectorAll('.fl')];
+if(rm){hero.classList.remove('pre')}else{
+ const st=cards.map(el=>({el}));
+ const intro=()=>{
+  hero.classList.remove('pre');
+  const t=hc.getBoundingClientRect(),cx=t.left+t.width/2,cy=t.top+t.height/2;
+  st.forEach((s,i)=>{
+   const r=s.el.getBoundingClientRect(),dx=cx-(r.left+r.width/2),dy=cy-(r.top+r.height/2);
+   s.el.animate([{translate:`${dx}px ${dy}px`,scale:.15,opacity:0,filter:'blur(8px)'},{translate:`${dx*.15}px ${dy*.15}px`,scale:.9,opacity:getComputedStyle(s.el).opacity,filter:'blur(0)',offset:.75},{translate:'0px 0px',scale:1,opacity:getComputedStyle(s.el).opacity,filter:'blur(0)'}],{duration:1300,delay:350+i*110,easing:'cubic-bezier(.16,.84,.24,1)',fill:'backwards'});
+  });
+ };
+ (document.fonts?.ready||Promise.resolve()).then(()=>requestAnimationFrame(intro));
+ const scene=document.getElementById('scene');let mx=0,my=0,rx=0,ry=0;
+ const frags=[...document.querySelectorAll('.frag')].map((el,i)=>{const z=parseFloat(el.style.getPropertyValue('--z'))||0;return{el,k:-10+(z+260)*0.17,sp:[.035,.09,.05,.07,.11,.045,.08,.06,.12,.04,.03][i]||.06,x:0,y:0}});
+ addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+ document.addEventListener('pointerleave',()=>{mx=0;my=0});
+ const loop=()=>{
+  rx+=(-my*8-rx)*.06;ry+=(mx*12-ry)*.06;
+  frags.forEach(f=>{f.x+=(mx*f.k-f.x)*f.sp;f.y+=(my*f.k*.7-f.y)*f.sp;f.el.style.translate=`${f.x.toFixed(2)}px ${f.y.toFixed(2)}px`});
+  if(scrollY<innerHeight*1.2)scene.style.transform=`rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg)`;
+  lx+=(mx-lx)*.05;ly+=(my-ly)*.05;
+  lightsEl.style.transform=`translate3d(${(-lx*40).toFixed(1)}px,${(-ly*30).toFixed(1)}px,0)`;
+  starsEl.style.transform=`translate3d(${(lx*14).toFixed(1)}px,${(ly*10).toFixed(1)}px,0)`;
+  requestAnimationFrame(loop);
+ };
+ loop();
+}
+
+const kar=[...document.querySelectorAll('.kar b')];let ki=0;
+const kbox=document.querySelector('.kbox');const kstep=()=>{const b=kar[ki];kbox.style.width=b.offsetWidth+'px';kbox.style.transform=`translateX(${b.offsetLeft}px)`;kar.forEach((x,j)=>x.classList.toggle('on',j===ki));ki=(ki+1)%kar.length};kstep();setInterval(kstep,900);
+const typ=document.getElementById('typ'),full=typ.textContent,lgs=[...document.querySelectorAll('#log .lg')];let busy=false;
+const runLog=()=>{if(busy)return;busy=true;typ.textContent='';lgs.forEach(l=>l.classList.remove('on'));let c=0;
+ const t=setInterval(()=>{const f=tx(full);typ.textContent=f.slice(0,++c);if(c>=f.length){clearInterval(t);lgs.forEach((l,j)=>setTimeout(()=>{l.classList.add('on');if(j===lgs.length-1)busy=false},400+j*450))}},38)};
+setTimeout(runLog,rm?0:1700);
+document.querySelector('.c8').addEventListener('mouseenter',runLog);
+const c4=document.querySelector('.c4'),its=[...c4.querySelectorAll('.it')];let ci=0,cv=null;
+c4.addEventListener('mouseenter',()=>{cv=setInterval(()=>{ci=(ci+1)%its.length;its.forEach((e,j)=>e.classList.toggle('on',j===ci))},380)});
+c4.addEventListener('mouseleave',()=>{clearInterval(cv);ci=0;its.forEach((e,j)=>e.classList.toggle('on',j===0))});
+document.querySelectorAll('.fl[data-go]').forEach(el=>{
+ const g=document.createElement('span');g.className='go';g.textContent=el.dataset.l+' ↗';el.append(g);
+ el.addEventListener('click',()=>{
+  const id=el.dataset.go;if(P.some(x=>x.ui===id)){const tr=document.getElementById('tr');if(rm){openP(id);return}tr.classList.add('on');setTimeout(()=>{openP(id);tr.classList.remove('on')},550);return}const tgt=document.getElementById(id);if(!tgt)return;
+  const go=()=>{tgt.scrollIntoView({behavior:'instant',block:'center'});tgt.querySelectorAll('.rv').forEach(x=>x.classList.add('on'));tgt.classList.add('on');if(tgt.classList.contains('bx')){tgt.classList.add('flash');setTimeout(()=>tgt.classList.remove('flash'),1800)}};
+  if(rm){go();return}
+  const tr=document.getElementById('tr');tr.classList.add('on');
+  setTimeout(()=>{go();setTimeout(()=>tr.classList.remove('on'),250)},650);
+ });
+});
+
+const mw=document.getElementById('mmw'),mo=document.getElementById('mmo'),mp=document.getElementById('mmp'),mpl=document.getElementById('mmpl');
+const setM=o=>{mw.classList.toggle('open',o);mo.setAttribute('aria-expanded',o);document.documentElement.style.overflow=o?'hidden':'';if(o)setTimeout(()=>document.getElementById('mmx').focus(),50);else mo.focus({preventScroll:true})};
+mo.addEventListener('click',()=>setM(true));
+document.getElementById('mmx').addEventListener('click',()=>setM(false));
+document.getElementById('mmb').addEventListener('click',()=>setM(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&mw.classList.contains('open'))setM(false)});
+mp.addEventListener('click',()=>{const o=mp.getAttribute('aria-expanded')!=='true';mp.setAttribute('aria-expanded',o);mpl.classList.toggle('on',o)});
+document.querySelectorAll('#mm a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');setM(false);if(h==='#'){e.preventDefault();return}}));
+
+const I18N={"t":{"en":{"Plugins":"Plugins","Preços":"Pricing","Instalar":"Install","Dúvidas":"FAQ","Entrar":"Log in","Ver planos ↗":"See plans ↗","Corte de silêncio e legendas":"Silence cutting and captions","Vídeo e áudio direto na timeline":"Video and audio straight to the timeline","Busca rápida de efeitos":"Quick effect search","Curvas de animação":"Animation curves","Tutoriais":"Tutorials","Documentação":"Documentation","Sugestões de recursos":"Feature requests","Windows e macOS · Premiere 2024+":"Windows and macOS · Premiere 2024+","ISSO":"THIS","MUDA":"CHANGES","TUDO":"EVERYTHING","AGORA":"NOW","Pixel Decupa ↗":"Pixel Decupa ↗","Instalar ↗":"Install ↗","anime este gráfico":"animate this chart","12,4 mil":"12.4k","6,8 mil":"6.8k","Plugins ↗":"Plugins ↗","Aa Presets de texto":"Aa Text presets","cortar silêncios e legendar":"cut silences and caption","✦ Pronto · 41 s":"✦ Done · 41 s","Corte de silêncio ↗":"Silence cutting ↗","▤ Sequência 01 · cortes automáticos":"▤ Sequence 01 · auto cuts","Pacote Pixel ↗":"Pixel Bundle ↗","Plugins da Pixel Labs que cortam silêncios, geram legendas, baixam mídia e animam com um clique. Direto no seu painel.":"Pixel Labs plugins that cut silences, generate captions, download media and animate in one click. Right in your panel.","Conhecer os plugins ↗":"Explore the plugins ↗","Windows e macOS":"Windows and macOS","Cada plugin resolve uma parte chata da edição. Assine só o que usa, ou todos no Pacote Pixel.":"Each plugin handles a tedious part of editing. Subscribe only to what you use, or get them all in the Pixel Bundle.","Mensal":"Monthly","Anual −40%":"Yearly −40%","Decupagem e legendas":"Logging and captions","Corta silêncios, separa as falas e cria legendas palavra por palavra.":"Cuts silences, splits the dialogue and creates word-by-word captions.","silêncios encontrados":"silences found","tempo removido":"time removed","legendas geradas":"captions generated","analisar_audio":"analyze_audio","cortar_silencios":"cut_silences","gerar_legendas":"generate_captions","/mês":"/mo","/ano":"/yr","Conhecer":"Learn more","Download de mídia":"Media download","Baixa vídeo e áudio do YouTube, Instagram e TikTok direto para a timeline.":"Downloads video and audio from YouTube, Instagram and TikTok straight to the timeline.","Baixar":"Download","qualidade":"quality","baixando…":"downloading…","Efeitos e atalhos":"Effects and shortcuts","Uma busca rápida para aplicar efeitos, transições e presets.":"A quick search to apply effects, transitions and presets.","Animação":"Animation","Curvas de animação desenhadas à mão e aplicadas nos keyframes.":"Hand-drawn animation curves applied to your keyframes.","Em breve":"Coming soon","Próximo plugin":"Next plugin","Novos lançamentos entram no Pacote Pixel sem custo extra.":"New releases join the Pixel Bundle at no extra cost.","Plugins, preços e telas de exemplo, que serão trocados pelos definitivos.":"Sample plugins, prices and screens, to be replaced with the final ones.","O Pacote Pixel junta tudo numa assinatura só, e cada lançamento novo entra sem custo extra.":"The Pixel Bundle puts everything in one subscription, and every new release is included at no extra cost.","Todos separados":"All separately","Pacote Pixel":"Pixel Bundle","Assinar o Pacote Pixel ↗":"Get the Pixel Bundle ↗","7 dias grátis · cancele quando quiser":"7 days free · cancel anytime","Baixe":"Download","O instalador":"The","ou":"or","chega no seu e-mail.":"installer arrives in your inbox.","Instale":"Install","Ele encontra o Premiere e coloca os painéis no lugar.":"It finds Premiere and puts the panels in place.","Abra":"Open","No Premiere, vá em":"In Premiere, go to","Janela › Extensões":"Window › Extensions","Edite":"Edit","O painel encaixa ao lado da timeline. Pronto.":"The panel docks next to the timeline. Done.","Compatível":"Compatible","Premiere Pro 2024 ou mais novo":"Premiere Pro 2024 or newer","Windows 10 e 11, macOS Intel e Apple Silicon.":"Windows 10 and 11, macOS Intel and Apple Silicon.","Licença":"License","Dois computadores por conta":"Two computers per account","Troque de máquina quando quiser pelo painel da conta.":"Switch machines anytime from your account panel.","2 ativações":"2 activations","Funciona com a minha versão do Premiere?":"Does it work with my Premiere version?","Sim, se você usa o Premiere Pro 2024 ou mais novo, no Windows 10/11 ou no macOS (Intel ou Apple Silicon).":"Yes, if you use Premiere Pro 2024 or newer, on Windows 10/11 or macOS (Intel or Apple Silicon).","Tem marca d’água?":"Is there a watermark?","Não. Nem no teste grátis.":"No. Not even in the free trial.","Quais formas de pagamento vocês aceitam?":"Which payment methods do you accept?","Pix, cartão de crédito e boleto. No plano anual dá para parcelar no cartão.":"Pix, credit card and boleto. The yearly plan can be paid in card installments.","Posso usar em mais de um computador?":"Can I use it on more than one computer?","Sim, em até dois computadores ao mesmo tempo com a mesma conta.":"Yes, on up to two computers at once with the same account.","O plugin deixa o Premiere lento?":"Does the plugin slow Premiere down?","Não. Os painéis só trabalham quando você clica em algo, e o processamento pesado roda em segundo plano.":"No. The panels only work when you click something, and heavy processing runs in the background.","Como funciona o teste grátis?":"How does the free trial work?","Você usa qualquer plugin por 7 dias. Se cancelar antes, não paga nada.":"Use any plugin for 7 days. Cancel before then and you pay nothing.","O que acontece se eu cancelar?":"What happens if I cancel?","O plugin continua funcionando até o fim do período pago. Suas edições ficam intactas.":"The plugin keeps working until the end of the paid period. Your edits stay intact.","Precisa de internet?":"Does it need internet?","Só para ativar a licença e para o Pixel Downloader baixar mídia.":"Only to activate the license and for Pixel Downloader to fetch media.","Premiere Pro 2024 ou mais novo, Windows e macOS. Teste qualquer plugin grátis por 7 dias.":"Premiere Pro 2024 or newer, Windows and macOS. Try any plugin free for 7 days.","Começar agora ↗":"Get started ↗","Falar com a gente ↗":"Talk to us ↗","Produto":"Product","Recursos":"Features","Novidades":"What's new","Empresa":"Company","Termos de uso":"Terms of use","Privacidade":"Privacy","Fale com a gente":"Contact us","© 2026 Pixel Labs. Adobe e Premiere Pro são marcas da Adobe Inc.":"© 2026 Pixel Labs. Adobe and Premiere Pro are trademarks of Adobe Inc.","Corta silêncios, separa as falas e cria legendas da sua sequência sozinho.":"Cuts silences, separates the takes and creates captions for your sequence on its own.","Horas de material bruto para assistir, marcar e cortar à mão antes de começar a editar de verdade.":"Hours of raw footage to watch, mark and cut by hand before the real editing even starts.","Premiere Pro 2021 ou mais novo":"Premiere Pro 2021 or newer","Windows 10 ou 11":"Windows 10 or 11","Funciona sem internet depois de instalado":"Works offline once installed","Escolha o material":"Pick the footage","A sequência inteira, um clipe ou o que estiver selecionado no painel Projeto.":"The whole sequence, one clip or whatever is selected in the Project panel.","Ajuste o corte":"Tune the cut","Quanto de silêncio vira corte, quanto de respiro fica antes e depois de cada fala.":"How much silence becomes a cut, and how much breathing room stays before and after each line.","Decupe":"Run it","O plugin cria uma cópia decupada. A sequência original fica intacta.":"The plugin creates a cut copy. Your original sequence stays untouched.","Corte de silêncio":"Silence cutting","Tira as pausas longas e mantém um respiro natural nas falas.":"Removes long pauses and keeps natural breathing room in the speech.","Vídeo roteirizado":"Scripted video","Encontra as tentativas repetidas da mesma frase e deixa só a última, que costuma ser a boa.":"Finds repeated attempts at the same line and keeps only the last one, which is usually the good one.","Legendas":"Captions","Transcreve a fala e cria a faixa de legenda do Premiere, pronta para editar.":"Transcribes the speech and creates a Premiere caption track, ready to edit.","Legenda traduzida":"Translated captions","Gera uma segunda faixa em outro idioma, com os mesmos tempos.":"Generates a second track in another language, with the same timing.","Cores por tipo":"Colors by type","Fala, B-roll, insert e silêncio ganham cores diferentes na timeline.":"Speech, B-roll, inserts and silence get different colors on the timeline.","Sem nuvem":"No cloud","A transcrição roda no seu computador. O material não sai da sua máquina.":"Transcription runs on your computer. Your footage never leaves your machine.","Ele apaga alguma coisa do meu projeto?":"Does it delete anything from my project?","Não. Ele sempre trabalha numa cópia da sequência.":"No. It always works on a copy of the sequence.","Em quais idiomas transcreve?":"Which languages does it transcribe?","Português, inglês, espanhol e outros idiomas comuns.":"Portuguese, English, Spanish and other common languages.","Escolha o material e o idioma":"Pick the footage and the language","Legendas do seu jeito":"Captions your way","Escolha o tema dos painéis":"Choose the panel theme","Dúvidas sobre o Pixel Decupa":"Questions about Pixel Decupa","Baixa vídeos e áudios do YouTube, Instagram e TikTok direto para a timeline.":"Downloads videos and audio from YouTube, Instagram and TikTok straight to the timeline.","Sair do Premiere, abrir um site de download, esperar, achar o arquivo e importar. Toda vez que precisa de um take.":"Leave Premiere, open a download site, wait, find the file and import it. Every time you need a clip.","Internet para baixar":"Internet to download","Cole o link":"Paste the link","Do YouTube, Instagram ou TikTok. O plugin mostra a capa, a duração e as qualidades disponíveis.":"From YouTube, Instagram or TikTok. The plugin shows the thumbnail, length and available qualities.","Escolha como quer":"Choose how you want it","Qualidade, com ou sem som, só o áudio em MP3 ou WAV, e em qual trilha ele entra.":"Quality, with or without sound, audio only as MP3 or WAV, and which track it goes on.","Clique em Baixar":"Click Download","O arquivo vai para a pasta do projeto e entra na timeline, no ponto onde está a agulha.":"The file goes to the project folder and lands on the timeline at the playhead.","Até 4K":"Up to 4K","Lista as qualidades reais do vídeo. Converte para H.264 quando o Premiere não abriria o arquivo.":"Lists the video's real qualities. Converts to H.264 when Premiere couldn't open the file.","Só o áudio":"Audio only","Baixa a música ou a fala em M4A, MP3 320 kbps ou WAV.":"Downloads the music or speech as M4A, 320 kbps MP3 or WAV.","Sem marca d'água":"No watermark","No TikTok, escolhe a versão sem marca d'água quando ela existe.":"On TikTok, it picks the watermark-free version when one exists.","Organizado":"Organized","Tudo vai para a pasta Pixel Media, ao lado do projeto. Nada se perde em Downloads.":"Everything goes to the Pixel Media folder next to your project. Nothing gets lost in Downloads.","Carrossel do Instagram":"Instagram carousels","Em posts com vários vídeos, você escolhe qual baixar.":"In posts with several videos, you choose which one to download.","Sempre atualizado":"Always up to date","O motor de download se atualiza sozinho quando YouTube e Instagram mudam.":"The download engine updates itself when YouTube and Instagram change.","Preciso estar logado no Instagram?":"Do I need to be logged in to Instagram?","Para alguns posts, sim. Nos Ajustes você escolhe o navegador em que já está logado e o plugin usa esse login, sem pedir senha.":"For some posts, yes. In Settings you pick the browser where you are already logged in and the plugin uses that login, without asking for a password.","Funciona no Mac?":"Does it work on Mac?","Por enquanto, só no Windows.":"For now, Windows only.","Cole o link e veja o vídeo":"Paste the link and see the video","Ou baixe só o áudio":"Or download just the audio","Dúvidas sobre o Pixel Downloader":"Questions about Pixel Downloader","Uma busca rápida para aplicar efeitos, transições e presets sem procurar em menus.":"A quick search to apply effects, transitions and presets without digging through menus.","Abrir o painel de efeitos, digitar, arrastar para o clipe. Dezenas de vezes por vídeo.":"Open the effects panel, type, drag onto the clip. Dozens of times per video.","Premiere Pro 2020 ou mais novo":"Premiere Pro 2020 or newer","Aperte o atalho":"Press the shortcut","Ctrl + Espaço abre uma janela de busca em qualquer lugar do Premiere.":"Ctrl + Space opens a search window anywhere in Premiere.","Digite o começo do nome":"Type the start of the name","Efeitos, transições e os seus presets aparecem na hora.":"Effects, transitions and your presets show up instantly.","Aperte Enter":"Press Enter","Aplica no clipe selecionado ou insere na agulha. A janela fecha sozinha.":"Applies to the selected clip or inserts at the playhead. The window closes by itself.","Tudo numa busca":"Everything in one search","Efeitos de vídeo e áudio, transições e presets .prfpset das suas pastas.":"Video and audio effects, transitions and .prfpset presets from your folders.","Transições no ponto certo":"Transitions in the right spot","Enter coloca no fim do clipe, Shift + Enter no começo, Ctrl + Enter nos dois.":"Enter puts it at the end of the clip, Shift + Enter at the start, Ctrl + Enter on both.","Presets de texto":"Text presets","Salve um título com som e estilo e insira de novo com um atalho.":"Save a title with sound and style and insert it again with a shortcut.","Favoritos e recentes":"Favorites and recents","O que você mais usa fica no topo.":"What you use most stays at the top.","Atalhos seus":"Your own shortcuts","Troque as teclas pelo que for mais confortável para você.":"Change the keys to whatever feels best for you.","O atalho briga com o Premiere?":"Does the shortcut clash with Premiere?","Não. Ctrl + Espaço não é usado pelo Premiere, e você pode trocar se quiser.":"No. Premiere doesn't use Ctrl + Space, and you can change it if you want.","Funciona com os meus presets?":"Does it work with my presets?","Sim. Aponte as pastas onde eles estão e o Console encontra todos.":"Yes. Point it to the folders where they are and Console finds them all.","Digite e ache o efeito na hora":"Type and find the effect instantly","Transições e presets na mesma busca":"Transitions and presets in the same search","Dúvidas sobre o Pixel Console":"Questions about Pixel Console","Curvas de animação desenhadas à mão e aplicadas nos keyframes com um clique.":"Hand-drawn animation curves applied to your keyframes in one click.","O editor de curvas do Premiere é pequeno e difícil. Animações acabam com o mesmo movimento duro de sempre.":"Premiere's curve editor is small and fiddly. Animations end up with the same stiff motion every time.","After Effects 2021 ou mais novo":"After Effects 2021 or newer","Selecione os keyframes":"Select the keyframes","No Premiere ou no After Effects, como você já faz.":"In Premiere or After Effects, just like you already do.","Desenhe a curva":"Draw the curve","Arraste as alças no gráfico ou escolha um preset. A bolinha mostra o movimento.":"Drag the handles on the graph or pick a preset. The dot previews the motion.","Aplique":"Apply","Um clique e a curva vai para todos os keyframes selecionados.":"One click and the curve goes to every selected keyframe.","Gráfico grande":"Big graph","Veja e ajuste a curva de valor ou de velocidade com precisão.":"See and adjust the value or speed curve precisely.","Quique, mola e overshoot":"Bounce, spring and overshoot","Movimentos que o Premiere não faz sozinho, com força ajustável.":"Motions Premiere can't do on its own, with adjustable strength.","Presets":"Presets","Salve as suas curvas, importe e exporte para usar em outro computador.":"Save your curves, import and export them to use on another computer.","Capturar":"Capture","No After Effects, leia a curva de uma animação pronta e reutilize.":"In After Effects, read the curve from an existing animation and reuse it.","Inverter keys":"Reverse keys","Inverte a animação no tempo sem refazer nada.":"Reverses the animation in time without redoing anything.","Funciona no After Effects também?":"Does it work in After Effects too?","Sim. A mesma licença vale nos dois programas.":"Yes. The same license works in both apps.","Consigo apagar o que apliquei?":"Can I remove what I applied?","Sim. O botão de lixeira remove os keyframes criados pelo Bezier Labs.":"Yes. The trash button removes the keyframes created by Bezier Labs.","Desenhe a curva ou escolha um preset":"Draw the curve or pick a preset","Dúvidas sobre o Bezier Labs":"Questions about Bezier Labs","Posso testar antes de pagar?":"Can I try before I pay?","Sim. Baixe o plugin, instale e entre com seu e-mail: você usa tudo por 7 dias, sem cartão. Cada plugin tem o seu teste.":"Yes. Download the plugin, install it and sign in with your email: you get everything for 7 days, no card needed. Each plugin has its own trial.","Por que preciso confirmar o e-mail?":"Why do I need to confirm my email?","É pela sua conta que o plugin sabe se você está no teste ou é assinante. A confirmação garante que o e-mail é seu, e é por ele que a sua compra é encontrada.":"Your account is how the plugin knows whether you are on a trial or subscribed. Confirming proves the email is yours, and it is how your purchase is found.","Posso usar um e-mail temporário?":"Can I use a temporary email?","Para assinar, pode. Mas o teste grátis só vale para e-mails pessoais (Gmail, Outlook, iCloud ou do seu domínio), um teste por pessoa e por computador.":"To subscribe, yes. But the free trial only works with personal emails (Gmail, Outlook, iCloud or your own domain), one trial per person and per computer.","Comprei. Como o plugin libera?":"I bought it. How does the plugin unlock?","Assine com o mesmo e-mail da sua conta. Em seguida, abra o plugin e toque em Tentar de novo: ele libera sozinho, sem código para digitar.":"Subscribe with the same email as your account. Then open the plugin and tap Try again: it unlocks on its own, with no code to type.","Em quantos computadores posso usar?":"On how many computers can I use it?","Em um computador por vez. Se trocar de máquina, o próprio plugin deixa você passar a licença para o computador novo.":"On one computer at a time. If you switch machines, the plugin itself lets you move the license to the new computer.","Funciona sem internet?":"Does it work offline?","Sim, por até 7 dias seguidos. Depois disso, ele precisa se conectar uma vez para confirmar a assinatura.":"Yes, for up to 7 days in a row. After that, it needs to connect once to confirm the subscription.","Posso cancelar quando quiser?":"Can I cancel anytime?","Sim. O plugin continua funcionando até o fim do período que você já pagou.":"Yes. The plugin keeps working until the end of the period you already paid for.","Qual a diferença entre mensal e anual?":"What is the difference between monthly and yearly?","No anual você paga uma vez por ano e sai mais barato que doze meses do mensal.":"With yearly you pay once a year and it costs less than twelve months of monthly.","Tenho um plugin e quero o pacote. Como faço?":"I have one plugin and want the bundle. What do I do?","Assine o Pacote Pixel e cancele a assinatura avulsa. As licenças ficam todas na mesma conta.":"Subscribe to the Pixel Bundle and cancel the single subscription. All licenses stay on the same account.","Por enquanto, só no Windows 10 e 11.":"For now, only on Windows 10 and 11.","Preços sugeridos. Os links de compra e de download entram quando a loja estiver no ar.":"Suggested prices. Purchase and download links go live when the store opens.","Como funciona":"How it works","Mais plugins a caminho":"More plugins on the way","A Pixel Labs segue criando ferramentas para tirar o trabalho repetitivo da edição.":"Pixel Labs keeps building tools that take the repetitive work out of editing.","O Pacote Pixel junta os 4 plugins numa assinatura só, e sai mais barato que assinar cada um.":"The Pixel Bundle puts all 4 plugins in one subscription, and costs less than subscribing to each one.","7 dias grátis em cada plugin · sem cartão":"7 days free on each plugin · no card","Assinar o Pacote Pixel":"Get the Pixel Bundle","Assinar":"Subscribe","Baixar grátis":"Download free","Baixe grátis":"Download for free","instala o plugin direto no Premiere.":"installer puts the plugin right into Premiere.","Não precisa ser administrador do computador.":"No administrator access needed.","Entre com seu e-mail":"Sign in with your email","Confirme o e-mail e comece o teste de 7 dias, sem cartão.":"Confirm your email and start the 7-day trial, no card needed.","No Windows 10 e 11. O Bezier Labs também funciona no After Effects.":"On Windows 10 and 11. Bezier Labs also works in After Effects.","Um computador por vez":"One computer at a time","Trocou de máquina? O próprio plugin passa a licença para o computador novo.":"Switched machines? The plugin itself moves the license to the new computer.","Funciona offline por até 7 dias":"Works offline for up to 7 days","Premiere Pro 2021 ou mais novo, no Windows. Teste qualquer plugin grátis por 7 dias, sem cartão.":"Premiere Pro 2021 or newer, on Windows. Try any plugin free for 7 days, no card needed.","Para Windows · Premiere 2021+":"For Windows · Premiere 2021+","Windows · Premiere Pro 2021+":"Windows · Premiere Pro 2021+","Ajuda":"Help","Teste grátis":"Free trial","Como instalar":"How to install","O problema":"The problem","Telas do plugin":"Plugin screens","Requisitos":"Requirements","Dúvidas sobre o":"Questions about","Fechar":"Close","Ou assine todos no":"Or get them all in the","Baixar grátis · em breve":"Free download · coming soon","Baixar grátis ↓":"Download free ↓","Por dentro":"Inside look","Escolha um plugin e acompanhe, passo a passo, como ele funciona dentro do Premiere.":"Pick a plugin and follow, step by step, how it works inside Premiere.","Ver ficha completa ↗":"See full details ↗","Por que Pixel Labs":"Why Pixel Labs","Dentro do Premiere":"Inside Premiere","Cada plugin abre como um painel ao lado da sua timeline. Nada de trocar de programa.":"Each plugin opens as a panel next to your timeline. No switching apps.","Original intacto":"Original untouched","O Pixel Decupa sempre trabalha numa cópia. A sua sequência original não é tocada.":"Pixel Decupa always works on a copy. Your original sequence is never touched.","A transcrição roda no seu computador. O seu material não sai da sua máquina.":"Transcription runs on your computer. Your footage never leaves your machine.","7 dias grátis":"7 days free","Cada plugin tem o seu teste. É só entrar com o seu e-mail, sem cartão.":"Each plugin has its own trial. Just sign in with your email, no card needed.","Instalação":"Installation","Com o Pacote Pixel você economiza":"With the Pixel Bundle you save","em vez de assinar cada plugin.":"instead of subscribing to each plugin.","Em ação":"In action","Sem cartão":"No card","Cancele quando quiser":"Cancel anytime","Ver preços":"See pricing","4 plugins":"4 plugins","no Pacote Pixel":"in the Pixel Bundle","YouTube · em breve":"YouTube · coming soon","Instagram · em breve":"Instagram · coming soon","TikTok · em breve":"TikTok · coming soon","Discord · em breve":"Discord · coming soon","WhatsApp · em breve":"WhatsApp · coming soon","E-mail · em breve":"E-mail · coming soon"},"es":{"Plugins":"Plugins","Preços":"Precios","Instalar":"Instalar","Dúvidas":"Dudas","Entrar":"Entrar","Ver planos ↗":"Ver planes ↗","Corte de silêncio e legendas":"Corte de silencios y subtítulos","Vídeo e áudio direto na timeline":"Video y audio directo a la línea de tiempo","Busca rápida de efeitos":"Búsqueda rápida de efectos","Curvas de animação":"Curvas de animación","Tutoriais":"Tutoriales","Documentação":"Documentación","Sugestões de recursos":"Sugerencias de funciones","Windows e macOS · Premiere 2024+":"Windows y macOS · Premiere 2024+","ISSO":"ESTO","MUDA":"LO","TUDO":"CAMBIA","AGORA":"TODO","Pixel Decupa ↗":"Pixel Decupa ↗","Instalar ↗":"Instalar ↗","anime este gráfico":"anima este gráfico","12,4 mil":"12,4 mil","6,8 mil":"6,8 mil","Plugins ↗":"Plugins ↗","Aa Presets de texto":"Aa Presets de texto","cortar silêncios e legendar":"cortar silencios y subtitular","✦ Pronto · 41 s":"✦ Listo · 41 s","Corte de silêncio ↗":"Corte de silencios ↗","▤ Sequência 01 · cortes automáticos":"▤ Secuencia 01 · cortes automáticos","Pacote Pixel ↗":"Paquete Pixel ↗","Plugins da Pixel Labs que cortam silêncios, geram legendas, baixam mídia e animam com um clique. Direto no seu painel.":"Plugins de Pixel Labs que cortan silencios, generan subtítulos, descargan medios y animan con un clic. Directo en tu panel.","Conhecer os plugins ↗":"Conoce los plugins ↗","Windows e macOS":"Windows y macOS","Cada plugin resolve uma parte chata da edição. Assine só o que usa, ou todos no Pacote Pixel.":"Cada plugin resuelve una parte tediosa de la edición. Suscríbete solo a lo que usas, o a todos en el Paquete Pixel.","Mensal":"Mensual","Anual −40%":"Anual −40%","Decupagem e legendas":"Selección y subtítulos","Corta silêncios, separa as falas e cria legendas palavra por palavra.":"Corta silencios, separa las voces y crea subtítulos palabra por palabra.","silêncios encontrados":"silencios encontrados","tempo removido":"tiempo eliminado","legendas geradas":"subtítulos generados","analisar_audio":"analizar_audio","cortar_silencios":"cortar_silencios","gerar_legendas":"generar_subtitulos","/mês":"/mes","/ano":"/año","Conhecer":"Conocer","Download de mídia":"Descarga de medios","Baixa vídeo e áudio do YouTube, Instagram e TikTok direto para a timeline.":"Descarga video y audio de YouTube, Instagram y TikTok directo a la línea de tiempo.","Baixar":"Descargar","qualidade":"calidad","baixando…":"descargando…","Efeitos e atalhos":"Efectos y atajos","Uma busca rápida para aplicar efeitos, transições e presets.":"Una búsqueda rápida para aplicar efectos, transiciones y presets.","Animação":"Animación","Curvas de animação desenhadas à mão e aplicadas nos keyframes.":"Curvas de animación dibujadas a mano y aplicadas a los keyframes.","Em breve":"Próximamente","Próximo plugin":"Próximo plugin","Novos lançamentos entram no Pacote Pixel sem custo extra.":"Los nuevos lanzamientos entran al Paquete Pixel sin costo extra.","Plugins, preços e telas de exemplo, que serão trocados pelos definitivos.":"Plugins, precios y pantallas de ejemplo, que se reemplazarán por los definitivos.","O Pacote Pixel junta tudo numa assinatura só, e cada lançamento novo entra sem custo extra.":"El Paquete Pixel junta todo en una sola suscripción, y cada lanzamiento nuevo entra sin costo extra.","Todos separados":"Todos por separado","Pacote Pixel":"Paquete Pixel","Assinar o Pacote Pixel ↗":"Suscribirse al Paquete Pixel ↗","7 dias grátis · cancele quando quiser":"7 días gratis · cancela cuando quieras","Baixe":"Descarga","O instalador":"El instalador","ou":"o","chega no seu e-mail.":"llega a tu correo.","Instale":"Instala","Ele encontra o Premiere e coloca os painéis no lugar.":"Encuentra Premiere y coloca los paneles en su lugar.","Abra":"Abre","No Premiere, vá em":"En Premiere, ve a","Janela › Extensões":"Ventana › Extensiones","Edite":"Edita","O painel encaixa ao lado da timeline. Pronto.":"El panel se acopla junto a la línea de tiempo. Listo.","Compatível":"Compatible","Premiere Pro 2024 ou mais novo":"Premiere Pro 2024 o más reciente","Windows 10 e 11, macOS Intel e Apple Silicon.":"Windows 10 y 11, macOS Intel y Apple Silicon.","Licença":"Licencia","Dois computadores por conta":"Dos computadoras por cuenta","Troque de máquina quando quiser pelo painel da conta.":"Cambia de equipo cuando quieras desde el panel de tu cuenta.","2 ativações":"2 activaciones","Funciona com a minha versão do Premiere?":"¿Funciona con mi versión de Premiere?","Sim, se você usa o Premiere Pro 2024 ou mais novo, no Windows 10/11 ou no macOS (Intel ou Apple Silicon).":"Sí, si usas Premiere Pro 2024 o más reciente, en Windows 10/11 o macOS (Intel o Apple Silicon).","Tem marca d’água?":"¿Tiene marca de agua?","Não. Nem no teste grátis.":"No. Ni siquiera en la prueba gratis.","Quais formas de pagamento vocês aceitam?":"¿Qué formas de pago aceptan?","Pix, cartão de crédito e boleto. No plano anual dá para parcelar no cartão.":"Pix, tarjeta de crédito y boleto. El plan anual se puede pagar en cuotas con tarjeta.","Posso usar em mais de um computador?":"¿Puedo usarlo en más de una computadora?","Sim, em até dois computadores ao mesmo tempo com a mesma conta.":"Sí, en hasta dos computadoras a la vez con la misma cuenta.","O plugin deixa o Premiere lento?":"¿El plugin hace lento a Premiere?","Não. Os painéis só trabalham quando você clica em algo, e o processamento pesado roda em segundo plano.":"No. Los paneles solo trabajan cuando haces clic en algo, y el procesamiento pesado corre en segundo plano.","Como funciona o teste grátis?":"¿Cómo funciona la prueba gratis?","Você usa qualquer plugin por 7 dias. Se cancelar antes, não paga nada.":"Usas cualquier plugin por 7 días. Si cancelas antes, no pagas nada.","O que acontece se eu cancelar?":"¿Qué pasa si cancelo?","O plugin continua funcionando até o fim do período pago. Suas edições ficam intactas.":"El plugin sigue funcionando hasta el final del período pagado. Tus ediciones quedan intactas.","Precisa de internet?":"¿Necesita internet?","Só para ativar a licença e para o Pixel Downloader baixar mídia.":"Solo para activar la licencia y para que Pixel Downloader descargue medios.","Premiere Pro 2024 ou mais novo, Windows e macOS. Teste qualquer plugin grátis por 7 dias.":"Premiere Pro 2024 o más reciente, Windows y macOS. Prueba cualquier plugin gratis por 7 días.","Começar agora ↗":"Empezar ahora ↗","Falar com a gente ↗":"Habla con nosotros ↗","Produto":"Producto","Recursos":"Funciones","Novidades":"Novedades","Empresa":"Empresa","Termos de uso":"Términos de uso","Privacidade":"Privacidad","Fale com a gente":"Contáctanos","© 2026 Pixel Labs. Adobe e Premiere Pro são marcas da Adobe Inc.":"© 2026 Pixel Labs. Adobe y Premiere Pro son marcas de Adobe Inc.","Corta silêncios, separa as falas e cria legendas da sua sequência sozinho.":"Corta silencios, separa las tomas y crea subtítulos de tu secuencia por sí solo.","Horas de material bruto para assistir, marcar e cortar à mão antes de começar a editar de verdade.":"Horas de material en bruto para ver, marcar y cortar a mano antes de empezar a editar de verdad.","Premiere Pro 2021 ou mais novo":"Premiere Pro 2021 o más reciente","Windows 10 ou 11":"Windows 10 u 11","Funciona sem internet depois de instalado":"Funciona sin internet una vez instalado","Escolha o material":"Elige el material","A sequência inteira, um clipe ou o que estiver selecionado no painel Projeto.":"La secuencia entera, un clip o lo que esté seleccionado en el panel Proyecto.","Ajuste o corte":"Ajusta el corte","Quanto de silêncio vira corte, quanto de respiro fica antes e depois de cada fala.":"Cuánto silencio se convierte en corte y cuánto respiro queda antes y después de cada frase.","Decupe":"Procesa","O plugin cria uma cópia decupada. A sequência original fica intacta.":"El plugin crea una copia cortada. La secuencia original queda intacta.","Corte de silêncio":"Corte de silencios","Tira as pausas longas e mantém um respiro natural nas falas.":"Quita las pausas largas y mantiene un respiro natural en el habla.","Vídeo roteirizado":"Video con guion","Encontra as tentativas repetidas da mesma frase e deixa só a última, que costuma ser a boa.":"Encuentra los intentos repetidos de la misma frase y deja solo el último, que suele ser el bueno.","Legendas":"Subtítulos","Transcreve a fala e cria a faixa de legenda do Premiere, pronta para editar.":"Transcribe el habla y crea la pista de subtítulos de Premiere, lista para editar.","Legenda traduzida":"Subtítulos traducidos","Gera uma segunda faixa em outro idioma, com os mesmos tempos.":"Genera una segunda pista en otro idioma, con los mismos tiempos.","Cores por tipo":"Colores por tipo","Fala, B-roll, insert e silêncio ganham cores diferentes na timeline.":"Habla, B-roll, insertos y silencio reciben colores distintos en la línea de tiempo.","Sem nuvem":"Sin nube","A transcrição roda no seu computador. O material não sai da sua máquina.":"La transcripción corre en tu computadora. El material no sale de tu equipo.","Ele apaga alguma coisa do meu projeto?":"¿Borra algo de mi proyecto?","Não. Ele sempre trabalha numa cópia da sequência.":"No. Siempre trabaja en una copia de la secuencia.","Em quais idiomas transcreve?":"¿En qué idiomas transcribe?","Português, inglês, espanhol e outros idiomas comuns.":"Portugués, inglés, español y otros idiomas comunes.","Escolha o material e o idioma":"Elige el material y el idioma","Legendas do seu jeito":"Subtítulos a tu manera","Escolha o tema dos painéis":"Elige el tema de los paneles","Dúvidas sobre o Pixel Decupa":"Dudas sobre Pixel Decupa","Baixa vídeos e áudios do YouTube, Instagram e TikTok direto para a timeline.":"Descarga videos y audios de YouTube, Instagram y TikTok directo a la línea de tiempo.","Sair do Premiere, abrir um site de download, esperar, achar o arquivo e importar. Toda vez que precisa de um take.":"Salir de Premiere, abrir un sitio de descargas, esperar, encontrar el archivo e importarlo. Cada vez que necesitas una toma.","Internet para baixar":"Internet para descargar","Cole o link":"Pega el enlace","Do YouTube, Instagram ou TikTok. O plugin mostra a capa, a duração e as qualidades disponíveis.":"De YouTube, Instagram o TikTok. El plugin muestra la portada, la duración y las calidades disponibles.","Escolha como quer":"Elige cómo lo quieres","Qualidade, com ou sem som, só o áudio em MP3 ou WAV, e em qual trilha ele entra.":"Calidad, con o sin sonido, solo el audio en MP3 o WAV, y en qué pista entra.","Clique em Baixar":"Haz clic en Descargar","O arquivo vai para a pasta do projeto e entra na timeline, no ponto onde está a agulha.":"El archivo va a la carpeta del proyecto y entra en la línea de tiempo, donde está el cabezal.","Até 4K":"Hasta 4K","Lista as qualidades reais do vídeo. Converte para H.264 quando o Premiere não abriria o arquivo.":"Lista las calidades reales del video. Convierte a H.264 cuando Premiere no abriría el archivo.","Só o áudio":"Solo el audio","Baixa a música ou a fala em M4A, MP3 320 kbps ou WAV.":"Descarga la música o la voz en M4A, MP3 de 320 kbps o WAV.","Sem marca d'água":"Sin marca de agua","No TikTok, escolhe a versão sem marca d'água quando ela existe.":"En TikTok, elige la versión sin marca de agua cuando existe.","Organizado":"Organizado","Tudo vai para a pasta Pixel Media, ao lado do projeto. Nada se perde em Downloads.":"Todo va a la carpeta Pixel Media, junto al proyecto. Nada se pierde en Descargas.","Carrossel do Instagram":"Carrusel de Instagram","Em posts com vários vídeos, você escolhe qual baixar.":"En publicaciones con varios videos, eliges cuál descargar.","Sempre atualizado":"Siempre actualizado","O motor de download se atualiza sozinho quando YouTube e Instagram mudam.":"El motor de descarga se actualiza solo cuando YouTube e Instagram cambian.","Preciso estar logado no Instagram?":"¿Necesito haber iniciado sesión en Instagram?","Para alguns posts, sim. Nos Ajustes você escolhe o navegador em que já está logado e o plugin usa esse login, sem pedir senha.":"Para algunas publicaciones, sí. En Ajustes eliges el navegador donde ya iniciaste sesión y el plugin usa esa sesión, sin pedir contraseña.","Funciona no Mac?":"¿Funciona en Mac?","Por enquanto, só no Windows.":"Por ahora, solo en Windows.","Cole o link e veja o vídeo":"Pega el enlace y ve el video","Ou baixe só o áudio":"O descarga solo el audio","Dúvidas sobre o Pixel Downloader":"Dudas sobre Pixel Downloader","Uma busca rápida para aplicar efeitos, transições e presets sem procurar em menus.":"Una búsqueda rápida para aplicar efectos, transiciones y presets sin buscar en menús.","Abrir o painel de efeitos, digitar, arrastar para o clipe. Dezenas de vezes por vídeo.":"Abrir el panel de efectos, escribir, arrastrar al clip. Decenas de veces por video.","Premiere Pro 2020 ou mais novo":"Premiere Pro 2020 o más reciente","Aperte o atalho":"Pulsa el atajo","Ctrl + Espaço abre uma janela de busca em qualquer lugar do Premiere.":"Ctrl + Espacio abre una ventana de búsqueda en cualquier parte de Premiere.","Digite o começo do nome":"Escribe el inicio del nombre","Efeitos, transições e os seus presets aparecem na hora.":"Efectos, transiciones y tus presets aparecen al instante.","Aperte Enter":"Pulsa Enter","Aplica no clipe selecionado ou insere na agulha. A janela fecha sozinha.":"Aplica al clip seleccionado o inserta en el cabezal. La ventana se cierra sola.","Tudo numa busca":"Todo en una búsqueda","Efeitos de vídeo e áudio, transições e presets .prfpset das suas pastas.":"Efectos de video y audio, transiciones y presets .prfpset de tus carpetas.","Transições no ponto certo":"Transiciones en el punto justo","Enter coloca no fim do clipe, Shift + Enter no começo, Ctrl + Enter nos dois.":"Enter la pone al final del clip, Shift + Enter al inicio, Ctrl + Enter en los dos.","Presets de texto":"Presets de texto","Salve um título com som e estilo e insira de novo com um atalho.":"Guarda un título con sonido y estilo e insértalo de nuevo con un atajo.","Favoritos e recentes":"Favoritos y recientes","O que você mais usa fica no topo.":"Lo que más usas queda arriba.","Atalhos seus":"Tus propios atajos","Troque as teclas pelo que for mais confortável para você.":"Cambia las teclas por las que te resulten más cómodas.","O atalho briga com o Premiere?":"¿El atajo choca con Premiere?","Não. Ctrl + Espaço não é usado pelo Premiere, e você pode trocar se quiser.":"No. Premiere no usa Ctrl + Espacio, y puedes cambiarlo si quieres.","Funciona com os meus presets?":"¿Funciona con mis presets?","Sim. Aponte as pastas onde eles estão e o Console encontra todos.":"Sí. Indica las carpetas donde están y Console los encuentra todos.","Digite e ache o efeito na hora":"Escribe y encuentra el efecto al instante","Transições e presets na mesma busca":"Transiciones y presets en la misma búsqueda","Dúvidas sobre o Pixel Console":"Dudas sobre Pixel Console","Curvas de animação desenhadas à mão e aplicadas nos keyframes com um clique.":"Curvas de animación dibujadas a mano y aplicadas a los keyframes con un clic.","O editor de curvas do Premiere é pequeno e difícil. Animações acabam com o mesmo movimento duro de sempre.":"El editor de curvas de Premiere es pequeño y difícil. Las animaciones terminan con el mismo movimiento rígido de siempre.","After Effects 2021 ou mais novo":"After Effects 2021 o más reciente","Selecione os keyframes":"Selecciona los keyframes","No Premiere ou no After Effects, como você já faz.":"En Premiere o en After Effects, como ya lo haces.","Desenhe a curva":"Dibuja la curva","Arraste as alças no gráfico ou escolha um preset. A bolinha mostra o movimento.":"Arrastra las manijas en el gráfico o elige un preset. La bolita muestra el movimiento.","Aplique":"Aplica","Um clique e a curva vai para todos os keyframes selecionados.":"Un clic y la curva va a todos los keyframes seleccionados.","Gráfico grande":"Gráfico grande","Veja e ajuste a curva de valor ou de velocidade com precisão.":"Ve y ajusta la curva de valor o de velocidad con precisión.","Quique, mola e overshoot":"Rebote, resorte y overshoot","Movimentos que o Premiere não faz sozinho, com força ajustável.":"Movimientos que Premiere no hace solo, con fuerza ajustable.","Presets":"Presets","Salve as suas curvas, importe e exporte para usar em outro computador.":"Guarda tus curvas, impórtalas y expórtalas para usarlas en otra computadora.","Capturar":"Capturar","No After Effects, leia a curva de uma animação pronta e reutilize.":"En After Effects, lee la curva de una animación hecha y reutilízala.","Inverter keys":"Invertir keys","Inverte a animação no tempo sem refazer nada.":"Invierte la animación en el tiempo sin rehacer nada.","Funciona no After Effects também?":"¿Funciona también en After Effects?","Sim. A mesma licença vale nos dois programas.":"Sí. La misma licencia vale en los dos programas.","Consigo apagar o que apliquei?":"¿Puedo borrar lo que apliqué?","Sim. O botão de lixeira remove os keyframes criados pelo Bezier Labs.":"Sí. El botón de papelera elimina los keyframes creados por Bezier Labs.","Desenhe a curva ou escolha um preset":"Dibuja la curva o elige un preset","Dúvidas sobre o Bezier Labs":"Dudas sobre Bezier Labs","Posso testar antes de pagar?":"¿Puedo probar antes de pagar?","Sim. Baixe o plugin, instale e entre com seu e-mail: você usa tudo por 7 dias, sem cartão. Cada plugin tem o seu teste.":"Sí. Descarga el plugin, instálalo e inicia sesión con tu correo: usas todo por 7 días, sin tarjeta. Cada plugin tiene su propia prueba.","Por que preciso confirmar o e-mail?":"¿Por qué necesito confirmar mi correo?","É pela sua conta que o plugin sabe se você está no teste ou é assinante. A confirmação garante que o e-mail é seu, e é por ele que a sua compra é encontrada.":"Tu cuenta es cómo el plugin sabe si estás en la prueba o eres suscriptor. La confirmación garantiza que el correo es tuyo, y por él se encuentra tu compra.","Posso usar um e-mail temporário?":"¿Puedo usar un correo temporal?","Para assinar, pode. Mas o teste grátis só vale para e-mails pessoais (Gmail, Outlook, iCloud ou do seu domínio), um teste por pessoa e por computador.":"Para suscribirte, sí. Pero la prueba gratis solo vale para correos personales (Gmail, Outlook, iCloud o de tu dominio), una prueba por persona y por computadora.","Comprei. Como o plugin libera?":"Compré. ¿Cómo se desbloquea el plugin?","Assine com o mesmo e-mail da sua conta. Em seguida, abra o plugin e toque em Tentar de novo: ele libera sozinho, sem código para digitar.":"Suscríbete con el mismo correo de tu cuenta. Luego abre el plugin y toca Intentar de nuevo: se desbloquea solo, sin código que escribir.","Em quantos computadores posso usar?":"¿En cuántas computadoras puedo usarlo?","Em um computador por vez. Se trocar de máquina, o próprio plugin deixa você passar a licença para o computador novo.":"En una computadora a la vez. Si cambias de equipo, el propio plugin te deja pasar la licencia a la computadora nueva.","Funciona sem internet?":"¿Funciona sin internet?","Sim, por até 7 dias seguidos. Depois disso, ele precisa se conectar uma vez para confirmar a assinatura.":"Sí, hasta 7 días seguidos. Después necesita conectarse una vez para confirmar la suscripción.","Posso cancelar quando quiser?":"¿Puedo cancelar cuando quiera?","Sim. O plugin continua funcionando até o fim do período que você já pagou.":"Sí. El plugin sigue funcionando hasta el final del período que ya pagaste.","Qual a diferença entre mensal e anual?":"¿Cuál es la diferencia entre mensual y anual?","No anual você paga uma vez por ano e sai mais barato que doze meses do mensal.":"En el anual pagas una vez al año y sale más barato que doce meses del mensual.","Tenho um plugin e quero o pacote. Como faço?":"Tengo un plugin y quiero el paquete. ¿Cómo hago?","Assine o Pacote Pixel e cancele a assinatura avulsa. As licenças ficam todas na mesma conta.":"Suscríbete al Paquete Pixel y cancela la suscripción individual. Las licencias quedan todas en la misma cuenta.","Por enquanto, só no Windows 10 e 11.":"Por ahora, solo en Windows 10 y 11.","Preços sugeridos. Os links de compra e de download entram quando a loja estiver no ar.":"Precios sugeridos. Los enlaces de compra y descarga se activan cuando la tienda esté en línea.","Como funciona":"Cómo funciona","Mais plugins a caminho":"Más plugins en camino","A Pixel Labs segue criando ferramentas para tirar o trabalho repetitivo da edição.":"Pixel Labs sigue creando herramientas para quitar el trabajo repetitivo de la edición.","O Pacote Pixel junta os 4 plugins numa assinatura só, e sai mais barato que assinar cada um.":"El Paquete Pixel junta los 4 plugins en una sola suscripción, y sale más barato que suscribirte a cada uno.","7 dias grátis em cada plugin · sem cartão":"7 días gratis en cada plugin · sin tarjeta","Assinar o Pacote Pixel":"Suscribirse al Paquete Pixel","Assinar":"Suscribirse","Baixar grátis":"Descargar gratis","Baixe grátis":"Descarga gratis","instala o plugin direto no Premiere.":"instala el plugin directo en Premiere.","Não precisa ser administrador do computador.":"No necesitas ser administrador de la computadora.","Entre com seu e-mail":"Inicia sesión con tu correo","Confirme o e-mail e comece o teste de 7 dias, sem cartão.":"Confirma tu correo y empieza la prueba de 7 días, sin tarjeta.","No Windows 10 e 11. O Bezier Labs também funciona no After Effects.":"En Windows 10 y 11. Bezier Labs también funciona en After Effects.","Um computador por vez":"Una computadora a la vez","Trocou de máquina? O próprio plugin passa a licença para o computador novo.":"¿Cambiaste de equipo? El propio plugin pasa la licencia a la computadora nueva.","Funciona offline por até 7 dias":"Funciona sin conexión hasta 7 días","Premiere Pro 2021 ou mais novo, no Windows. Teste qualquer plugin grátis por 7 dias, sem cartão.":"Premiere Pro 2021 o más reciente, en Windows. Prueba cualquier plugin gratis por 7 días, sin tarjeta.","Para Windows · Premiere 2021+":"Para Windows · Premiere 2021+","Windows · Premiere Pro 2021+":"Windows · Premiere Pro 2021+","Ajuda":"Ayuda","Teste grátis":"Prueba gratis","Como instalar":"Cómo instalar","O problema":"El problema","Telas do plugin":"Pantallas del plugin","Requisitos":"Requisitos","Dúvidas sobre o":"Dudas sobre","Fechar":"Cerrar","Ou assine todos no":"O suscríbete a todos en el","Baixar grátis · em breve":"Descarga gratis · próximamente","Baixar grátis ↓":"Descargar gratis ↓","Por dentro":"Por dentro","Escolha um plugin e acompanhe, passo a passo, como ele funciona dentro do Premiere.":"Elige un plugin y sigue, paso a paso, cómo funciona dentro de Premiere.","Ver ficha completa ↗":"Ver ficha completa ↗","Por que Pixel Labs":"Por qué Pixel Labs","Dentro do Premiere":"Dentro de Premiere","Cada plugin abre como um painel ao lado da sua timeline. Nada de trocar de programa.":"Cada plugin se abre como un panel junto a tu línea de tiempo. Sin cambiar de programa.","Original intacto":"Original intacto","O Pixel Decupa sempre trabalha numa cópia. A sua sequência original não é tocada.":"Pixel Decupa siempre trabaja en una copia. Tu secuencia original no se toca.","A transcrição roda no seu computador. O seu material não sai da sua máquina.":"La transcripción corre en tu computadora. Tu material no sale de tu equipo.","7 dias grátis":"7 días gratis","Cada plugin tem o seu teste. É só entrar com o seu e-mail, sem cartão.":"Cada plugin tiene su prueba. Solo inicia sesión con tu correo, sin tarjeta.","Instalação":"Instalación","Com o Pacote Pixel você economiza":"Con el Paquete Pixel ahorras","em vez de assinar cada plugin.":"en lugar de suscribirte a cada plugin.","Em ação":"En acción","Sem cartão":"Sin tarjeta","Cancele quando quiser":"Cancela cuando quieras","Ver preços":"Ver precios","4 plugins":"4 plugins","no Pacote Pixel":"en el Paquete Pixel","YouTube · em breve":"YouTube · próximamente","Instagram · em breve":"Instagram · próximamente","TikTok · em breve":"TikTok · próximamente","Discord · em breve":"Discord · próximamente","WhatsApp · em breve":"WhatsApp · próximamente","E-mail · em breve":"E-mail · próximamente"}},"h":{"en":{"Dê um upgrade no <span class=\"pr\">Pr</span>emiere":"Give <span class=\"pr\">Pr</span>emiere an upgrade","Toda ferramenta que faltava<br>no seu <i>Premiere</i>.":"Every tool missing<br>from your <i>Premiere</i>.","Todos os plugins,<br>pelo preço de <i>dois</i>.":"Every plugin,<br>for the price of <i>two</i>.","Plugin nativo.<br>Instala em <i>30 segundos</i>.":"Native plugin.<br>Installs in <i>30 seconds</i>.","Tire suas <i>dúvidas</i>.":"Got <i>questions</i>?","Pronto para editar na metade do tempo?":"Ready to edit in half the time?","Todos os plugins,<br>numa <i>assinatura só</i>.":"Every plugin,<br>in <i>one subscription</i>.","Baixe grátis.<br>Teste por <i>7 dias</i>.":"Download free.<br>Try it for <i>7 days</i>.","Pronto para tirar o trabalho repetitivo da edição?":"Ready to take the repetitive work out of editing?","Veja cada plugin<br><i>em ação</i>.":"See each plugin<br><i>in action</i>.","Pensado para quem<br><i>edita todo dia</i>.":"Built for people who<br><i>edit every day</i>."},"es":{"Dê um upgrade no <span class=\"pr\">Pr</span>emiere":"Dale un upgrade a <span class=\"pr\">Pr</span>emiere","Toda ferramenta que faltava<br>no seu <i>Premiere</i>.":"Todas las herramientas<br>que le faltaban a tu <i>Premiere</i>.","Todos os plugins,<br>pelo preço de <i>dois</i>.":"Todos los plugins,<br>por el precio de <i>dos</i>.","Plugin nativo.<br>Instala em <i>30 segundos</i>.":"Plugin nativo.<br>Se instala en <i>30 segundos</i>.","Tire suas <i>dúvidas</i>.":"Resuelve tus <i>dudas</i>.","Pronto para editar na metade do tempo?":"¿Listo para editar en la mitad del tiempo?","Todos os plugins,<br>numa <i>assinatura só</i>.":"Todos los plugins,<br>en <i>una sola suscripción</i>.","Baixe grátis.<br>Teste por <i>7 dias</i>.":"Descarga gratis.<br>Prueba por <i>7 días</i>.","Pronto para tirar o trabalho repetitivo da edição?":"¿Listo para quitar el trabajo repetitivo de la edición?","Veja cada plugin<br><i>em ação</i>.":"Mira cada plugin<br><i>en acción</i>.","Pensado para quem<br><i>edita todo dia</i>.":"Pensado para quien<br><i>edita todos los días</i>."}}};
+let LANG='pt';const orig=new WeakMap();
+const tx=t=>LANG==='pt'?t:(I18N.t[LANG][t]??t);
+const CODE={pt:'BR',en:'EN',es:'ES'};
+function applyLang(l){
+ LANG=l;document.documentElement.lang=l==='pt'?'pt-BR':l;
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){const p=n.parentElement;if(!p||p.closest('script,style,h1,h2,.lm'))continue;if(!orig.has(n))orig.set(n,n.textContent);const o=orig.get(n),k=o.trim();if(!k)continue;const v=tx(k);n.textContent=v===k?o:o.replace(k,v)}
+ document.querySelectorAll('h1,h2').forEach(h=>{if(h._pt==null)return;h.innerHTML=l==='pt'?h._pt:(I18N.h[l][h._pt]??h._pt);splitW(h)});
+ document.querySelectorAll('.lb').forEach(b=>b.textContent=CODE[l]);
+ document.querySelectorAll('.lm button').forEach(b=>b.setAttribute('aria-checked',b.dataset.lang===l));
+ try{localStorage.setItem('pl-lang',l)}catch(e){}
+ if(typeof kstep==='function')requestAnimationFrame(()=>{ki=(ki+kar.length-1)%kar.length;kstep()});
+}
+const closeLang=()=>document.querySelectorAll('.lang.open').forEach(x=>{x.classList.remove('open');x.querySelector('.lb').setAttribute('aria-expanded','false')});
+document.querySelectorAll('.lang').forEach(L=>{
+ const b=L.querySelector('.lb');
+ b.addEventListener('click',e=>{e.stopPropagation();const o=!L.classList.contains('open');closeLang();L.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
+ L.querySelectorAll('.lm button').forEach(x=>x.addEventListener('click',e=>{e.stopPropagation();applyLang(x.dataset.lang);closeLang()}));
+});
+addEventListener('click',closeLang);
+addEventListener('keydown',e=>{if(e.key==='Escape')closeLang()});
+{let sv=null;try{sv=localStorage.getItem('pl-lang')}catch(e){}if(sv&&sv!=='pt'&&I18N.t[sv])applyLang(sv)}
+
+const mdw=document.getElementById('mdw'),md=document.getElementById('md');let lastF=null;
+const openP=ui=>{const p=P.find(x=>x.ui===ui);if(!p)return;lastF=document.activeElement;
+ md.style.setProperty('--c',p.c);
+ md.innerHTML=`<button class="ib mdx" id="mdx" aria-label="Fechar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+ <div class="mhd"><div><span class="tag" style="color:${p.c}">${p.t}</span><h3 id="mdt" class="ph3">${lgo(p.ui,"plg big")}${p.n}</h3><p>${p.d}</p>
+ <div class="mpr"><span class="val">${y?brl(p.a)+'<small>/ano</small>':brl(p.m)+'<small>/mês</small>'}</span>${buyBtn(p.slug,'Assinar')}${dlBtn(p)}</div>
+ <div class="chips" style="margin-top:16px">${p.req.map(r=>`<span>${r}</span>`).join('')}</div></div>
+ <div class="mart"><img src="${p.imgs[0][0]}" alt="Tela do ${p.n}: ${p.imgs[0][1]}"></div></div>
+ <div class="mbd">
+ <div><h4>O problema</h4><p class="prob">${p.prob}</p></div>
+ <div><h4>Como funciona</h4><div class="mps">${p.passos.map((x,i)=>`<div><b>0${i+1}</b><h5>${x[0]}</h5><p>${x[1]}</p></div>`).join('')}</div></div>
+ <div><h4>Telas do plugin</h4><div class="mshots">${p.imgs.map(im=>`<figure><img src="${im[0]}" alt="${im[1]}" loading="lazy"><figcaption>${im[1]}</figcaption></figure>`).join('')}</div></div>
+ <div><h4>Recursos</h4><div class="mrc">${p.rec.map(x=>`<div><h5>${x[0]}</h5><p>${x[1]}</p></div>`).join('')}</div></div>
+ <div><h4>Dúvidas sobre o ${p.n}</h4><div class="mfq">${p.duv.map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('')}</div></div>
+ </div>`;
+ applyLang(LANG);md.scrollTop=0;mdw.classList.add('on');document.documentElement.style.overflow='hidden';
+ document.getElementById('mdx').addEventListener('click',closeP);setTimeout(()=>document.getElementById('mdx').focus(),60)};
+const closeP=()=>{if(!mdw.classList.contains('on'))return;mdw.classList.remove('on');document.documentElement.style.overflow='';lastF?.focus?.({preventScroll:true})};
+mdw.addEventListener('click',e=>{if(e.target===mdw)closeP()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeP()});
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(!o||o.closest('.fl'))return;e.preventDefault();if(document.getElementById('mmw').classList.contains('open'))setM(false);openP(o.dataset.open)});
+
+{
+const tabs=document.getElementById('dtabs'),stage=document.getElementById('dstage'),stepsEl=document.getElementById('dsteps');
+let cur=0,st=0,timer=null;const DUR=4200;
+tabs.innerHTML=P.map((p,i)=>`<button role="tab" aria-selected="${i===0}" data-i="${i}" style="--c:${p.c}">${lgo(p.ui,"plg sm")}${p.n}</button>`).join('');
+const show=k=>{st=k;[...stepsEl.children].forEach((li,j)=>{li.classList.toggle('on',j===k);const pb=li.querySelector('.pb');pb.style.animation='none';pb.offsetWidth;pb.style.animation=''});
+ const p=P[cur],im=Math.min(k,p.imgs.length-1);[...stage.children].forEach((img,j)=>img.classList.toggle('on',j===im));
+ clearTimeout(timer);if(!rm)timer=setTimeout(()=>show((st+1)%3),DUR)};
+const load=i=>{cur=i;const p=P[i];const dm=document.getElementById('dm');dm.style.setProperty('--c',p.c);stage.style.setProperty('--c',p.c);
+ [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+ document.getElementById('dname').innerHTML=lgo(p.ui,'plg big')+esc(p.n);document.getElementById('dprob').textContent=p.prob;
+ stepsEl.innerHTML=p.passos.map((x,j)=>`<li data-k="${j}"><b>0${j+1}</b><h4>${x[0]}</h4><p>${x[1]}</p><i class="pb"></i></li>`).join('');
+ stage.innerHTML=p.imgs.map(im=>`<img src="${im[0]}" alt="Tela do ${p.n}: ${im[1]}">`).join('');
+ document.getElementById('dmore').dataset.open=p.ui;applyLang(LANG);requestAnimationFrame(()=>show(0))};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)load(+b.dataset.i)});
+stepsEl.addEventListener('click',e=>{const li=e.target.closest('li');if(li)show(+li.dataset.k)});
+stepsEl.style.setProperty('--dur',DUR+'ms');
+load(0);
+const _al=applyLang;
+document.querySelectorAll('.lm button').forEach(x=>x.addEventListener('click',()=>{const p=P[cur];document.getElementById('dprob').textContent=tx(p.prob)}));
+// spotlight
+document.addEventListener('pointermove',e=>{const el=e.target.closest&&e.target.closest('.bx,.st,.bd,.why,.cmp,details');if(!el)return;const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+// progress
+const pr=document.getElementById('prog');let pt=false;
+addEventListener('scroll',()=>{if(pt)return;pt=true;requestAnimationFrame(()=>{const h=document.documentElement.scrollHeight-innerHeight;pr.style.transform=`scaleX(${h>0?scrollY/h:0})`;pt=false})},{passive:true});
+}
+
+{const cta=document.getElementById('cta'),fan=document.getElementById('cfan');
+if(!rm){cta.addEventListener('pointermove',e=>{const r=cta.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;fan.style.transform=`rotateY(${(x*14).toFixed(2)}deg) rotateX(${(-y*10).toFixed(2)}deg)`});
+cta.addEventListener('pointerleave',()=>{fan.style.transform=''})}}
+
+document.querySelectorAll('[data-soc]').forEach(a=>{const k=a.dataset.soc,u=(LOJA.redes||{})[k];
+ if(u){a.href=k==='email'?'mailto:'+u:u;if(k!=='email'){a.target='_blank';a.rel='noopener'}}
+ else{a.setAttribute('data-off','');a.setAttribute('aria-disabled','true');}});
+}
+</script>
+</body>
+</html>
